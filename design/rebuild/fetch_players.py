@@ -222,7 +222,10 @@ def fetch_playstyles_catalog():
 
 def fetch_futgg_players():
     cache = os.path.join(RAW, 'futgg_items.json')
-    if os.path.exists(cache):
+    # 缓存仅用于 quick 模式的增量基线；full 模式必须重拉最新列表：
+    # 2026-12-03 起 fut.gg 列表 API 默认只返回约 1 万张市场卡，
+    # 旧全量缓存含大量非市场卡，直接复用会导致旧卡残留。
+    if os.path.exists(cache) and os.environ.get('FUT_MODE') != 'full':
         log('futgg items: use cache')
         return json.load(open(cache, encoding='utf-8'))
 
