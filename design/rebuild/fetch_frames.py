@@ -163,5 +163,67 @@ def main():
     print(f'完成：入库 {n} 张，清单共 {len(manifest["frames"])} 张卡面')
 
 
+def fetch_dynamic():
+    """数据包动态卡板：按 rarity_map.json 的官方卡板 URL 逐稀有度下载，
+    归一化后写入数据包打包目录 pack/frames/<frameKey>.png，App 一键更新
+    热替换（frameBitmap 优先读 filesDir/pack/frames/）。与 fetch_players.py
+    扩充的 FRAME_RULES frameKey 一一对应。"""
+    import time
+    root = os.environ.get('FUT_ROOT') or os.path.dirname(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__))))
+    rm_path = os.path.join(root, 'assets_src', 'fc27_raw', 'rarity_map.json')
+    out_dir = os.path.join(root, 'assets_src', 'fc27_raw', 'dynamic_frames')
+    if not os.path.exists(rm_path):
+        print('fetch_dynamic: 无 rarity_map.json，跳过动态卡板')
+        return
+    rm = json.load(open(rm_path, encoding='utf-8'))
+    # frameKey -> 官方卡板 URL。注意 rarity_map 里存的 frameKey 可能是旧映射
+    # 的产物（新稀有度曾被默认成 gold），这里按稀有度名称用当前 FRAME_RULES
+    # 现算，保证与新数据的 frameKey 一致。
+    import fetch_players as fp
+    by_key = {}
+    for rid, r in rm.items():
+        key = fp.frame_key(r.get('name') or '')
+        url = r.get('frameUrlPath') or ''
+        if key and url and key not in by_key:
+            by_key[key] = url if url.startswith('http') else CDN + url.lstrip('/')
+    # 仅补充 assets/frames/ 固定 10 种之外的新稀有度
+    static = set(SOURCES) | {'gold', 'toty'}
+    todo = {k: u for k, u in by_key.items() if k not in static}
+    if not todo:
+        print('fetch_dynamic: 动态卡板无新增')
+        return
+    os.makedirs(out_dir, exist_ok=True)
+    n = 0
+    for i, (key, url) in enumerate(sorted(todo.items())):
+        raw = os.path.join(out_dir, f'{key}.raw.png')
+        out = os.path.join(out_dir, f'{key}.png')
+        if os.path.exists(out) and os.path.getsize(out) > 10000:
+            continue
+        if not os.path.exists(raw) or os.path.getsize(raw) < 10000:
+            if i:
+                time.sleep(6)   # 与固定卡板同限速策略
+            try:
+                ps_download(url, raw)
+            except Exception as e:  # noqa: BLE001
+                print(f'  下载失败 {key}: {e}（冷却重试一次）')
+                time.sleep(25)
+                try:
+                    ps_download(url, raw)
+                except Exception:  # noqa: BLE001
+                    continue
+        try:
+            normalize(Image.open(raw).convert('RGBA')).save(out, optimize=True)
+            n += 1
+            print(f'  动态卡板入库 {key}')
+        except Exception as e:  # noqa: BLE001
+            print(f'  归一化失败 {key}: {e}')
+    print(f'fetch_dynamic 完成：新入库 {n} 张动态卡板 -> dynamic_frames/ '
+          f'（build_release 打包为 pack/frames/）')
+
+
 if __name__ == '__main__':
     main()
+    # 动态卡板（rarity_map 驱动）随 frames 步骤自动跑；--local 离线模式跳过
+    if '--local' not in sys.argv:
+        fetch_dynamic()
