@@ -1,5 +1,0 @@
-def foo(a, b):
-    if True:
-        x = {"k": (1, 2)}  # comment
-        s = "it's é"
-    return x
