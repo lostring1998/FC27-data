@@ -293,7 +293,7 @@ def build_record(it, prices, photos, ps_cat, pos_map, card_manifest):
     photo_pid = base_ea if base_ea in photos else (
         item_ea if item_ea in photos else None)
     if photo_pid:
-        r['photoUrl'] = f'pack/photos/p{photo_pid}.png'
+        r['photoUrl'] = f'pack/photos/p{photo_pid}.webp'
     if str(item_ea) in card_manifest:
         # 特殊卡半身像：数据包落盘路径，App 从 filesDir/pack/card_photos/<itemId>.webp 读取
         r['cardPhotoUrl'] = f'pack/card_photos/{item_ea}.webp'
@@ -392,6 +392,11 @@ def main():
                 for v in data:
                     if str(v.get('slug') or '').startswith('27-'):
                         by_ea[v.get('eaId')] = v
+                # fut.gg 数据库口径对齐：全量列表 API（?page=N）自
+                # 2026-12-03 起默认只返回市场卡（hasPrice=True，约 1 万张，
+                # 与官网列表一致）。增量新卡同口径：仅收录官方标记为
+                # 可交易（hasPrice）的版本；纯 SBC/任务不可交易版本不进库
+                by_ea = {ea: v for ea, v in by_ea.items() if v.get('hasPrice')}
                 for ea in bases[base]:
                     if ea in by_ea:
                         fetched[ea] = normalize(by_ea[ea], pos_map,
