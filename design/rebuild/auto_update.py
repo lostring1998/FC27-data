@@ -29,11 +29,12 @@ RELEASE_DIR = os.path.join(ROOT, 'assets_src', 'fc27_raw', 'release')
 MANIFEST_PATH = os.path.join(RELEASE_DIR, 'update_manifest.json')
 
 # 每个模式的执行步骤；full 比 quick 多拉球员数据和徽章
-STEPS_QUICK = ['prices', 'players-inc', 'frames', 'photos', 'build']
-STEPS_FULL = ['players', 'prices', 'frames', 'badges', 'photos', 'build']
+STEPS_QUICK = ['prices', 'players-inc', 'substats', 'frames', 'photos', 'build']
+STEPS_FULL = ['players', 'prices', 'substats', 'frames', 'badges', 'photos', 'build']
 STEP_SCRIPT = {
     'players': ('fetch_players.py', '球员数据（fut.gg + EA 全量）'),
     'players-inc': ('fetch_players_incremental.py', '球员数据增量（sitemap 新卡/变更）'),
+    'substats': ('fetch_substats_fix.py', '小数据补齐（EA 源 + fut.gg all-versions）'),
     'prices':  ('fetch_prices.py', '球员价格（PC，fut.gg R2 索引）'),
     'frames':  ('fetch_frames.py', '官方卡板'),
     'badges':  ('fetch_badges_v2.py', '徽章'),
@@ -41,7 +42,7 @@ STEP_SCRIPT = {
     'build':   ('build_release.py', '打包发布包'),
 }
 # 失败不中断整条流水线的非关键步骤
-NON_CRITICAL = {'prices', 'players-inc'}
+NON_CRITICAL = {'prices', 'players-inc', 'substats'}
 
 
 def log(msg):
