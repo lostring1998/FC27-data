@@ -69,6 +69,7 @@ jobs:
             if git rev-parse --verify FETCH_HEAD >/dev/null 2>&1; then
               mkdir -p /tmp/fut-cache
               git archive FETCH_HEAD | tar -x -C /tmp/fut-cache
+              mkdir -p app/src/main/assets/pack app/src/main/assets/badges assets_src/fc27_raw
               for f in players.json meta.json photo_metrics.json; do
                 [ -f "/tmp/fut-cache/$f" ] && cp -f "/tmp/fut-cache/$f" app/src/main/assets/pack/
               done
