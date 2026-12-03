@@ -29,15 +29,18 @@ RELEASE_DIR = os.path.join(ROOT, 'assets_src', 'fc27_raw', 'release')
 MANIFEST_PATH = os.path.join(RELEASE_DIR, 'update_manifest.json')
 
 # 每个模式的执行步骤；full 比 quick 多拉球员数据和徽章
-STEPS_QUICK = ['frames', 'photos', 'build']
-STEPS_FULL = ['players', 'frames', 'badges', 'photos', 'build']
+STEPS_QUICK = ['prices', 'frames', 'photos', 'build']
+STEPS_FULL = ['players', 'prices', 'frames', 'badges', 'photos', 'build']
 STEP_SCRIPT = {
     'players': ('fetch_players.py', '球员数据（fut.gg + EA 全量）'),
+    'prices':  ('fetch_prices.py', '球员价格（PC，fut.gg R2 索引）'),
     'frames':  ('fetch_frames.py', '官方卡板'),
     'badges':  ('fetch_badges_v2.py', '徽章'),
     'photos':  ('fetch_photos.py', '头像 + 特殊卡半身像'),
     'build':   ('build_release.py', '打包发布包'),
 }
+# 失败不中断整条流水线的非关键步骤
+NON_CRITICAL = {'prices'}
 
 
 def log(msg):
@@ -53,6 +56,9 @@ def run_step(step):
     env = dict(os.environ, PYTHONIOENCODING='utf-8')
     proc = subprocess.run([sys.executable, path], cwd=ROOT, env=env)
     if proc.returncode != 0:
+        if step in NON_CRITICAL:
+            log(f'--- {label} 失败（非关键步骤，继续）---')
+            return
         raise RuntimeError(f'{script} 退出码 {proc.returncode}')
     log(f'--- {label} 完成 ---')
 
@@ -107,6 +113,19 @@ def main():
     unknown = [s for s in steps if s not in STEP_SCRIPT]
     if unknown:
         ap.error(f'未知步骤：{unknown}，可选 {list(STEP_SCRIPT)}')
+
+    # 云端全新仓库只有脚本，没有 app/assets 目录。脚本要往这些路径写产物，先建好。
+    required_dirs = [
+        os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'pack'),
+        os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'badges'),
+        os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'frames'),
+        os.path.join(ROOT, 'assets_src', 'fc27_raw'),
+        os.path.join(ROOT, 'assets_src', 'fc27_raw', 'photo_pack'),
+        os.path.join(ROOT, 'assets_src', 'fc27_raw', 'release'),
+        os.path.join(HERE, 'frames_raw_official'),
+    ]
+    for d in required_dirs:
+        os.makedirs(d, exist_ok=True)
 
     log(f'开始自动更新：mode={args.mode} steps={steps}')
     log(f'ROOT={ROOT}')
