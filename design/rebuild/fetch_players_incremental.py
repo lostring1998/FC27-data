@@ -181,7 +181,8 @@ def normalize(v, pos_map, rarity_imgs):
     img = rarity_imgs.get(rid) or {}
     rating = v.get('overall') or 0
     foot_code = {1: 'Right', 2: 'Left'}.get(v.get('foot'), '')
-    frame = fp.frame_key(rar_name)
+    q = ('gold' if rating >= 75 else 'silver' if rating >= 65 else 'bronze')
+    frame = fp.frame_key_for(rid, rar_name, q)
     return {
         'eaId': v.get('eaId'),
         'basePlayerEaId': v.get('basePlayerEaId'),
@@ -266,7 +267,8 @@ def build_record(it, prices, photos, ps_cat, pos_map, card_manifest):
         'alternatePositions': alts,
         'nationId': nat, 'leagueId': lg, 'clubId': club,
         'rareType': (it.get('quality') or 'gold').lower(),
-        'frameKey': fp.frame_key(rar),
+        'frameKey': fp.frame_key_for(it.get('rarityEaId'), rar,
+                                     it.get('quality')),
         'pace': six[0], 'shooting': six[1], 'passing': six[2],
         'dribbling': six[3], 'defending': six[4], 'physical': six[5],
         'weakFoot': it.get('weakFoot') or 0,
@@ -474,9 +476,11 @@ def main():
         rid = it.get('rarityEaId')
         rar = it.get('rarityName') or ''
         if rar and rid is not None and rid not in rarity_map:
-            rarity_map[rid] = {'name': rar, 'frameKey': fp.frame_key(rar),
-                               'frameUrlPath': it.get('rarityImagePath') or '',
-                               'smallUrlPath': it.get('compactRarityImagePath') or ''}
+            mk = f'r{rid}' if rid else (it.get('quality') or 'gold').lower()
+            rarity_map[rid if rid else mk] = {
+                'name': rar, 'frameKey': mk,
+                'frameUrlPath': it.get('rarityImagePath') or '',
+                'smallUrlPath': it.get('compactRarityImagePath') or ''}
             added_r += 1
     if added_r:
         with open(RARITY_MAP_PATH, 'w', encoding='utf-8') as f:

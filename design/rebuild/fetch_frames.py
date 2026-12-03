@@ -177,19 +177,16 @@ def fetch_dynamic():
         print('fetch_dynamic: 无 rarity_map.json，跳过动态卡板')
         return
     rm = json.load(open(rm_path, encoding='utf-8'))
-    # frameKey -> 官方卡板 URL。注意 rarity_map 里存的 frameKey 可能是旧映射
-    # 的产物（新稀有度曾被默认成 gold），这里按稀有度名称用当前 FRAME_RULES
-    # 现算，保证与新数据的 frameKey 一致。
-    import fetch_players as fp
+    # 输出文件名 = rarity_map 的 frameKey 字段（r<id> 专属卡面 /
+    # gold / silver / bronze），与 fetch_players.py frame_key_for 一致
     by_key = {}
     for rid, r in rm.items():
-        key = fp.frame_key(r.get('name') or '')
+        key = r.get('frameKey') or (f'r{rid}' if rid else 'gold')
         url = r.get('frameUrlPath') or ''
         if key and url and key not in by_key:
             by_key[key] = url if url.startswith('http') else CDN + url.lstrip('/')
-    # 仅补充 assets/frames/ 固定 10 种之外的新稀有度
-    static = set(SOURCES) | {'gold', 'toty'}
-    todo = {k: u for k, u in by_key.items() if k not in static}
+    # 每个稀有度都要自己的官方卡面，无内置白名单
+    todo = dict(by_key)
     if not todo:
         print('fetch_dynamic: 动态卡板无新增')
         return

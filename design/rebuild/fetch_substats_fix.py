@@ -14,6 +14,7 @@ full/quick 都在球员步骤之后运行；输出直接更新 players.json。
 """
 import json
 import os
+import re
 import sys
 import time
 from collections import defaultdict
@@ -102,7 +103,9 @@ def fix_frames(recs):
         it = items.get(r.get('itemId'))
         if not it:
             continue
-        nk = fp.frame_key(it.get('rarityName') or '')
+        nk = fp.frame_key_for(it.get('rarityEaId'),
+                              it.get('rarityName') or '',
+                              it.get('quality'))
         if nk and nk != r.get('frameKey'):
             r['frameKey'] = nk
             changed += 1
@@ -113,7 +116,19 @@ def fix_frames(recs):
             rm = json.load(open(rm_path, encoding='utf-8'))
             n_rm = 0
             for rid, r in rm.items():
-                nk = fp.frame_key(r.get('name') or '')
+                try:
+                    rid_i = int(rid)
+                except (TypeError, ValueError):
+                    rid_i = None
+                if rid_i:
+                    nk = f'r{rid_i}'
+                else:
+                    # rid=0 的普通卡：按官方卡板 URL 的 level 推品质
+                    # （bronze=level-1 / silver=level-2 / gold=level-3）
+                    m = re.search(r'level-(\d+)',
+                                  r.get('frameUrlPath') or '')
+                    lvl = int(m.group(1)) if m else 3
+                    nk = {1: 'bronze', 2: 'silver'}.get(lvl, 'gold')
                 if nk and nk != r.get('frameKey'):
                     r['frameKey'] = nk
                     n_rm += 1

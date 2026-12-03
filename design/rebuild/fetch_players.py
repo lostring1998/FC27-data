@@ -133,6 +133,20 @@ def frame_key(rarity_name):
     return slug or 'gold'
 
 
+def frame_key_for(rar_ea, rarity_name, quality='gold'):
+    """卡的专属卡面 key：
+    - 有稀有度 ID：r<id>，与 fetch_frames.py 按 rarity_map 下载的官方卡板
+      文件名一一对应——每个稀有度一张专属卡面（POTM 六个联赛、RTTK 四项
+      赛事、Base/Champion Icon 等各自独立）；
+    - 稀有度 ID 为 0（普通金/银/铜卡）：按品质用内置 gold/silver/bronze
+      官方卡板（rarity_map 里同样以品质名登记，动态下载覆盖）；
+    - 两者都缺：按名称家族映射（App 内置兜底）。"""
+    if rar_ea:
+        return f'r{rar_ea}'
+    q = (quality or 'gold').lower()
+    return q if q in ('gold', 'silver', 'bronze') else 'gold'
+
+
 def log(msg):
     print(msg, flush=True)
 
@@ -307,14 +321,6 @@ def pos_code_map(items):
     return m
 
 
-def frame_key(rarity_name):
-    n = (rarity_name or '').lower()
-    for frag, key in FRAME_RULES:
-        if frag in n:
-            return key
-    return 'gold'
-
-
 def quality_of(rating):
     if rating >= 75:
         return 'gold'
@@ -434,8 +440,12 @@ def merge():
             r['subStats'] = sub
         return r
 
+    seen_ea = set()
     for it in futgg:
         item_ea = it.get('eaId') or 0
+        if item_ea in seen_ea:
+            continue  # fut.gg 列表偶有重复行，按 eaId 去重
+        seen_ea.add(item_ea)
         base_ea = it.get('basePlayerEaId') or item_ea
         used_ea.add(base_ea)
         used_ea.add(item_ea)
@@ -443,9 +453,13 @@ def merge():
         rar = it.get('rarityName') or ''
         rid = it.get('rarityEaId')
         if rar and rid is not None and rid not in rarity_map:
-            rarity_map[rid] = {'name': rar, 'frameKey': frame_key(rar),
-                               'frameUrlPath': it.get('rarityImagePath') or '',
-                               'smallUrlPath': it.get('compactRarityImagePath') or ''}
+            # rid=0 是普通金/银/铜卡：卡面按品质登记（同一张官方图被
+            # 金/银/铜三级共用，rarityImagePath 随品质不同）
+            mk = f'r{rid}' if rid else (it.get('quality') or 'gold').lower()
+            rarity_map[rid if rid else mk] = {
+                'name': rar, 'frameKey': mk,
+                'frameUrlPath': it.get('rarityImagePath') or '',
+                'smallUrlPath': it.get('compactRarityImagePath') or ''}
 
         fsv2 = it.get('faceStatsV2') or {}
         is_gk = (it.get('position') == 'GK')
@@ -496,7 +510,8 @@ def merge():
                        [it.get('position') or ''], alts, nat, lg, club,
                        six, sub, ps, psp, it.get('weakFoot') or 0, it.get('skillMoves') or 0,
                        foot, it.get('height') or 0, price,
-                       frame_key(rar), (it.get('quality') or 'gold').lower(), chem,
+                       frame_key_for(rid, rar, it.get('quality')),
+                       (it.get('quality') or 'gold').lower(), chem,
                        acc.lower() if acc else '')
         if photo_url:
             rec['photoUrl'] = photo_url
@@ -505,47 +520,8 @@ def merge():
             rec['cardPhotoUrl'] = f'pack/card_photos/{item_ea}.webp'
         records.append(rec)
 
-    # EA 里有而 fut.gg 缺的（银/铜/女足球员等）：补成基础卡
-    extra = 0
-    for pid, e in ea_by_id.items():
-        if pid in used_ea:
-            continue
-        used_ea.add(pid)
-        extra += 1
-        stats = e.get('stats') or {}
-        six = [int((stats.get(k) or {}).get('value') or 0) for k in
-               ('pac', 'sho', 'pas', 'dri', 'def', 'phy')]
-        rating = e.get('overallRating') or 0
-        ps, psp = [], []
-        for ab in e.get('playerAbilities') or []:
-            t = ((ab.get('type') or {}).get('id') or '')
-            nm = ab.get('label') or ''
-            if not nm:
-                continue
-            (psp if t == 'playStylePlus' else ps).append(nm)
-        poss = [((e.get('position') or {}).get('shortLabel') or '')]
-        alts = [a.get('shortLabel') for a in e.get('alternatePositions') or []
-                if a.get('shortLabel')]
-        nat, lg = obj_name(e.get('nationality')), obj_name(e.get('league'))
-        club = obj_name(e.get('team'))
-        foot = 'R' if e.get('preferredFoot') == 1 else ('L' if e.get('preferredFoot') == 2 else '')
-        h = e.get('height')
-        height = int(h) if str(h).isdigit() else 0
-        full = ((e.get('firstName') or '') + ' ' + (e.get('lastName') or '')).strip()
-        name = (e.get('commonName') or e.get('lastName') or full or 'Unknown').strip()
-        avatar = e.get('avatarUrl') or ''
-        photo_url = f'pack/photos/p{pid}.webp' if pid in photos else None
-        if avatar:
-            # EA 官方头像无条件覆盖 fut.gg 卡面图：后者被 Cloudflare 挡，且是特殊卡专属图
-            photo_manifest[str(pid)] = avatar
-        rec = base_rec(pid, pid, name, full, rating, [p for p in poss if p],
-                       [a for a in alts if a], nat, lg, club,
-                       six, sub_from_ea(stats), ps, psp,
-                       e.get('weakFootAbility') or 0, e.get('skillMoves') or 0,
-                       foot, height, 0, 'gold', quality_of(rating), None, '')
-        if photo_url:
-            rec['photoUrl'] = photo_url
-        records.append(rec)
+    # 注意：不再补 EA-only 球员（EA 评分库有而 fut.gg 列表没有的卡）。
+    # 数据集口径 = fut.gg 列表（UT 市场卡），EA 只用于小数据与头像。
 
     # 注意：fut.gg player-item 是特殊卡半身像，与 EA 头像两类图，不混入 photo_manifest。
     # 半身像按 itemId 单独存 card_photo_manifest（上面的循环已生成）。
@@ -578,7 +554,7 @@ def merge():
 
     size_mb = os.path.getsize(out_path) / 1e6
     log(f'--- DONE: {len(records)} players ({size_mb:.1f} MB) -> {out_path}')
-    log(f'extra EA-only players: {extra}, fut.gg records without EA substats: {unmatched_stats}')
+    log(f'fut.gg records without EA substats: {unmatched_stats}')
     log(f'rarities: {len(rarity_map)}, photo manifest: {len(photo_manifest)}')
     by_frame = {}
     for r in records:
