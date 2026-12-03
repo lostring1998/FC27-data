@@ -72,7 +72,10 @@ jobs:
               for f in players.json meta.json photo_metrics.json; do
                 [ -f "/tmp/fut-cache/$f" ] && cp -f "/tmp/fut-cache/$f" app/src/main/assets/pack/
               done
-              for f in futgg_items.json rarity_map.json photo_manifest.json card_photo_manifest.json; do
+              # futgg_items.json 超过 GitHub 100MB 单文件上限，缓存分支以 .gz 存储
+              [ -f "/tmp/fut-cache/futgg_items.json.gz" ] && gunzip -c "/tmp/fut-cache/futgg_items.json.gz" > assets_src/fc27_raw/futgg_items.json
+              [ -f "/tmp/fut-cache/futgg_items.json" ] && cp -f "/tmp/fut-cache/futgg_items.json" assets_src/fc27_raw/
+              for f in rarity_map.json photo_manifest.json card_photo_manifest.json; do
                 [ -f "/tmp/fut-cache/$f" ] && cp -f "/tmp/fut-cache/$f" assets_src/fc27_raw/
               done
               [ -f /tmp/fut-cache/index.json ] && cp -f /tmp/fut-cache/index.json app/src/main/assets/badges/
@@ -125,14 +128,14 @@ jobs:
           git commit -q -m "data $VER" || echo "Pages 无变更"
           git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:gh-pages
 
-          # cache 分支：下次增量用（不含 48MB 包）
+          # cache 分支：下次增量用（不含 48MB 包；futgg_items 压缩存储避开 100MB 上限）
           cd "$GITHUB_WORKSPACE"
           rm -rf /tmp/fut-cache-out && mkdir -p /tmp/fut-cache-out
           cp app/src/main/assets/pack/players.json app/src/main/assets/pack/meta.json \
              app/src/main/assets/pack/photo_metrics.json /tmp/fut-cache-out/ 2>/dev/null || true
-          cp assets_src/fc27_raw/futgg_items.json assets_src/fc27_raw/rarity_map.json \
-             assets_src/fc27_raw/photo_manifest.json assets_src/fc27_raw/card_photo_manifest.json \
-             /tmp/fut-cache-out/ 2>/dev/null || true
+          gzip -c assets_src/fc27_raw/futgg_items.json > /tmp/fut-cache-out/futgg_items.json.gz
+          cp assets_src/fc27_raw/rarity_map.json assets_src/fc27_raw/photo_manifest.json \
+             assets_src/fc27_raw/card_photo_manifest.json /tmp/fut-cache-out/ 2>/dev/null || true
           cp app/src/main/assets/badges/index.json app/src/main/assets/badges/layout.json \
              /tmp/fut-cache-out/ 2>/dev/null || true
           cd /tmp/fut-cache-out
