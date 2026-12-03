@@ -57,12 +57,35 @@ def main():
     if os.path.exists(src_metrics):
         entries.append(('pack/photo_metrics.json', src_metrics))
 
-    # 图片（来自 photo_pack）
+    # 图片（来自 photo_pack）；players.json 已裁剪为 UT 市场卡，
+    # 未被引用的头像/半身像不打包（死重清理）
+    import re as _re
+    used = set()
+    try:
+        with open(src_players, encoding='utf-8') as _f:
+            for _r in json.load(_f):
+                m = _re.search(r'p(\d+)\.(?:webp|png)$', _r.get('photoUrl') or '')
+                if m:
+                    used.add(f'p{m.group(1)}.webp')
+                cp = _r.get('cardPhotoUrl') or ''
+                if cp:
+                    used.add(cp.rsplit('/', 1)[-1])
+    except Exception:  # noqa: BLE001
+        used = None  # 引用解析失败则不过滤
     for sub in ['photos', 'card_photos']:
         d = os.path.join(photo_pack, sub)
         if os.path.isdir(d):
             for name in sorted(os.listdir(d)):
+                if used is not None and name not in used:
+                    continue
                 entries.append((f'pack/{sub}/{name}', os.path.join(d, name)))
+
+    # 动态稀有度卡板（fetch_frames.py 产出）-> pack/frames/（排除 .raw.png 原始大图）
+    dyn_dir = os.path.join(RAW, 'dynamic_frames')
+    if os.path.isdir(dyn_dir):
+        for name in sorted(os.listdir(dyn_dir)):
+            if name.endswith('.png') and not name.endswith('.raw.png'):
+                entries.append((f'pack/frames/{name}', os.path.join(dyn_dir, name)))
 
     # meta.json：让 App 读取到新版本号
     meta_path = os.path.join(OUT, '_meta_tmp.json')
