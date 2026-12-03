@@ -65,10 +65,22 @@ def ps_download(url, dest):
     return False
 
 
+def load_json_or(path, default):
+    """首次云端运行时这些索引文件还不存在，返回空结构让脚本继续。"""
+    if not os.path.exists(path):
+        return default
+    try:
+        with open(path, encoding='utf-8') as f:
+            return json.load(f)
+    except Exception:  # noqa: BLE001
+        return default
+
+
 def collect_targets():
     """从 futgg_items 收集 (kind, name, url_path)，跳过 index 已有的名字。"""
     items = json.load(open(os.path.join(RAW, 'futgg_items.json'), encoding='utf-8'))
-    idx = json.load(open(os.path.join(BADGE_DIR, 'index.json'), encoding='utf-8'))
+    idx = load_json_or(os.path.join(BADGE_DIR, 'index.json'),
+                       {'nations': {}, 'leagues': {}, 'clubs': {}})
     out = {}
     for it in items:
         for kind, objkey in (('nations', 'nation'), ('leagues', 'league')):
@@ -116,12 +128,18 @@ def main():
     if check_only:
         return
 
-    idx = json.load(open(os.path.join(BADGE_DIR, 'index.json'), encoding='utf-8'))
-    lay = json.load(open(os.path.join(BADGE_DIR, 'layout.json'), encoding='utf-8'))
+    idx = load_json_or(os.path.join(BADGE_DIR, 'index.json'),
+                       {'nations': {}, 'leagues': {}, 'clubs': {}})
+    lay = load_json_or(os.path.join(BADGE_DIR, 'layout.json'),
+                       {'nations': {}, 'leagues': {}, 'clubs': {}})
+    for k in ('nations', 'leagues', 'clubs'):
+        idx.setdefault(k, {})
+        lay.setdefault(k, {})
     for p in ('index.json', 'layout.json'):
         bak = os.path.join(BADGE_DIR, p + '.bak')
-        if not os.path.exists(bak):
-            with open(os.path.join(BADGE_DIR, p), encoding='utf-8') as f:
+        cur = os.path.join(BADGE_DIR, p)
+        if not os.path.exists(bak) and os.path.exists(cur):
+            with open(cur, encoding='utf-8') as f:
                 open(bak, 'w', encoding='utf-8').write(f.read())
 
     tmpdir = tempfile.mkdtemp()
