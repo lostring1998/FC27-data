@@ -202,47 +202,9 @@ def fetch_futgg_players():
     return items
 
 
-def fetch_prices():
-    """fut.gg 价格索引：/api/fut/player-prices/27/?page=N。
-    列表接口（players/v2）只对极少数卡内嵌 price，价格主体在这个端点。"""
-    cache = os.path.join(RAW, 'prices.json')
-    if os.path.exists(cache):
-        log('prices: use cache')
-        return json.load(open(cache, encoding='utf-8'))
-
-    out, page = {}, 1
-    empty_streak = 0
-    while page <= 400:
-        def parse(txt, p=page):
-            j = json.loads(txt)
-            rows = j.get('data') or []
-            return rows, j.get('next')
-
-        url = f'https://www.fut.gg/api/fut/player-prices/27/?page={page}'
-        try:
-            rows, nxt = get_with_retry(url, parse, fetcher=futgg_get)
-        except RuntimeError as e:
-            log(f'prices page {page} failed permanently: {e}; stop')
-            break
-        if not rows:
-            empty_streak += 1
-            if empty_streak >= 2:
-                break
-        else:
-            empty_streak = 0
-            for r in rows:
-                ea = r.get('eaId')
-                pr = r.get('price')
-                if ea and isinstance(pr, (int, float)) and pr > 0:
-                    out[int(ea)] = int(pr)
-            log(f'prices page {page}: +{len(rows)} (total {len(out)})')
-        if not nxt:
-            break
-        page += 1
-        time.sleep(FUTGG_PAGE_DELAY)
-    json.dump(out, open(cache, 'w', encoding='utf-8'))
-    log(f'prices total: {len(out)}')
-    return out
+# 旧价格抓取（/api/fut/player-prices/27/）已删除：该接口被 Cloudflare 专门
+# block（本地/云端均 403）。价格改由 fetch_prices.py 从 fut.gg R2 官方索引
+# 抓取（PC 平台），merge() 直接读 RAW/prices.json。
 
 
 # ---------------- EA ratings ----------------
@@ -359,10 +321,19 @@ def merge():
     ps_cat = fetch_playstyles_catalog()
     futgg = fetch_futgg_players()
     ea = fetch_ea_ratings()
-    try:
-        prices = fetch_prices()
-    except Exception as e:  # noqa: BLE001
-        log(f'prices unavailable ({e}); keep embedded ones')
+    # 价格：fetch_prices.py 生成的 R2 价格索引（PC 优先 + PS5 兜底）。
+    # JSON 读回的 key 是字符串，必须转 int 才能用 eaId 查询。
+    pcache = os.path.join(RAW, 'prices.json')
+    if os.path.exists(pcache):
+        try:
+            prices = {int(k): v for k, v in
+                      json.load(open(pcache, encoding='utf-8')).items()}
+            log(f'prices: {len(prices)} (from fetch_prices.py R2 index)')
+        except Exception as e:  # noqa: BLE001
+            log(f'prices.json 解析失败 ({e})，价格留空')
+            prices = {}
+    else:
+        log('prices: 无 prices.json（先运行 fetch_prices.py），价格留空')
         prices = {}
 
     photos = photo_ids()
@@ -396,7 +367,7 @@ def merge():
             r['preferredFoot'] = foot
         if height:
             r['height'] = height
-        if price:
+        if price is not None:
             r['price'] = price
         if chem:
             r['specialChemType'] = chem
@@ -447,7 +418,11 @@ def merge():
         price = it.get('price') or 0
         if isinstance(price, str):
             price = int(price) if price.isdigit() else 0
-        price = int(prices.get(item_ea, price) or 0)
+        if item_ea in prices:
+            # PC 价格索引命中（含 0 = PC 市场无挂牌，实事求是显示 0）
+            price = int(prices[item_ea])
+        else:
+            price = int(price or 0)
 
         alts = [pcm[i] for i in (it.get('alternativePositionIds') or []) if i in pcm]
         foot = {'Right': 'R', 'Left': 'L'}.get(it.get('foot') or '', '')
