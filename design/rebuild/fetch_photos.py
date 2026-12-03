@@ -92,8 +92,9 @@ def target_ids(mode):
         if '--all' in args:
             pass
         else:
-            ids.sort(key=lambda x: order.get(x, 10 ** 9))
-            ids = ids[:4000]
+            # 只拉 players.json 实际引用的卡（数据集已裁剪为 fut.gg 市场
+            # 卡 ~1 万张，对应头像全部下发；不再按评分截断 Top 4000）
+            ids = [i for i in ids if i in order]
         result['avatars'] = [(pid, av[str(pid)]) for pid in ids]
     if mode in ('both', 'cards'):
         cm = json.load(open(CARD_MANIFEST, encoding='utf-8'))
