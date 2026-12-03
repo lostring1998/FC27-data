@@ -355,6 +355,7 @@ def photo_ids():
 
 def merge():
     os.makedirs(RAW, exist_ok=True)
+    os.makedirs(PACK_DIR, exist_ok=True)   # 全新仓库无 app/ 目录，写 players.json 前必须建
     ps_cat = fetch_playstyles_catalog()
     futgg = fetch_futgg_players()
     ea = fetch_ea_ratings()
