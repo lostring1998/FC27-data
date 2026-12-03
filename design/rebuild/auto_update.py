@@ -25,6 +25,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get('FUT_ROOT') or os.path.dirname(os.path.dirname(HERE))
+MODE = 'quick'  # 由 main() 解析后覆盖，run_step 传给子脚本（full 时强制重拉列表）
 RELEASE_DIR = os.path.join(ROOT, 'assets_src', 'fc27_raw', 'release')
 MANIFEST_PATH = os.path.join(RELEASE_DIR, 'update_manifest.json')
 
@@ -55,7 +56,7 @@ def run_step(step):
     if not os.path.exists(path):
         raise FileNotFoundError(f'缺少脚本：{path}')
     log(f'=== {label} ===')
-    env = dict(os.environ, PYTHONIOENCODING='utf-8')
+    env = dict(os.environ, PYTHONIOENCODING='utf-8', FUT_MODE=MODE)
     proc = subprocess.run([sys.executable, path], cwd=ROOT, env=env)
     if proc.returncode != 0:
         if step in NON_CRITICAL:
@@ -108,6 +109,9 @@ def main():
     ap.add_argument('--steps', help='逗号分隔的步骤名，覆盖 mode 默认步骤')
     ap.add_argument('--base-url', default=os.environ.get('FUT_BASE_URL', ''))
     args = ap.parse_args()
+
+    global MODE
+    MODE = args.mode
 
     steps = args.steps.split(',') if args.steps else (
         STEPS_FULL if args.mode == 'full' else STEPS_QUICK)
