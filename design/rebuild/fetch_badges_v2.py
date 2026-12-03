@@ -114,12 +114,14 @@ def normalize(src, kind, dest):
         return None
     w = max(1, round(im.width * H / im.height))
     im = im.resize((w, H), Image.LANCZOS)
+    os.makedirs(os.path.dirname(dest), exist_ok=True)   # 全新仓库无 badges 目录
     im.save(dest)
     return [round(w * ratio, 1), round(H * ratio, 1)]
 
 
 def main():
     check_only = '--check' in os.sys.argv
+    os.makedirs(BADGE_DIR, exist_ok=True)   # 全新仓库无 app/assets/badges 目录
     targets = collect_targets()
     by_kind = {}
     for (kind, name) in targets:
