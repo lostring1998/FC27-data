@@ -1,0 +1,151 @@
+name: FC27 数据自动更新
+
+# 云端定时拉取官方数据 → 打包 → 发布到 GitHub Pages。
+# 手机/电脑都不用开机，不开任何端口，凭证用 GitHub 自动注入的 GITHUB_TOKEN。
+
+on:
+  # 每天北京时间 04:30（UTC 20:30）自动增量更新
+  schedule:
+    - cron: '30 20 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'auto=有缓存则增量，无则全量；full=强制全量；quick=只增量'
+        required: true
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - quick
+          - full
+
+concurrency:
+  group: fc27-data-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: windows-latest
+    permissions:
+      contents: write   # GitHub 自动注入，无需用户配置任何密钥
+    timeout-minutes: 100
+
+    env:
+      FUT_ROOT: ${{ github.workspace }}
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: '1'
+
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: 安装 Python 与依赖
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          python -m pip install --upgrade pip
+          python -m pip install pillow playwright
+
+      # 不执行 playwright install：直接用 windows runner 自带 Edge（已验证的过 CF 组合）
+      - name: 检查系统 Edge
+        shell: pwsh
+        run: |
+          $p = @("${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe",
+                 "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe") |
+               Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $p) { Write-Error "未找到系统 Edge"; exit 1 }
+          Write-Output "Edge: $p"
+
+      # 缓存分支保存 players.json 等大文件；首次没有就自动走全量，无需用户上传
+      - name: 恢复数据缓存
+        shell: bash
+        run: |
+          set -e
+          echo "HAS_CACHE=no" >> $GITHUB_ENV
+          if git fetch origin cache --depth=1 2>/dev/null; then
+            if git rev-parse --verify FETCH_HEAD >/dev/null 2>&1; then
+              mkdir -p /tmp/fut-cache
+              git archive FETCH_HEAD | tar -x -C /tmp/fut-cache
+              for f in players.json meta.json photo_metrics.json; do
+                [ -f "/tmp/fut-cache/$f" ] && cp -f "/tmp/fut-cache/$f" app/src/main/assets/pack/
+              done
+              for f in futgg_items.json rarity_map.json photo_manifest.json card_photo_manifest.json; do
+                [ -f "/tmp/fut-cache/$f" ] && cp -f "/tmp/fut-cache/$f" assets_src/fc27_raw/
+              done
+              [ -f /tmp/fut-cache/index.json ] && cp -f /tmp/fut-cache/index.json app/src/main/assets/badges/
+              [ -f /tmp/fut-cache/layout.json ] && cp -f /tmp/fut-cache/layout.json app/src/main/assets/badges/
+              echo "已恢复缓存"
+              echo "HAS_CACHE=yes" >> $GITHUB_ENV
+            fi
+          else
+            echo "无缓存（首次运行）"
+          fi
+
+      - name: 决定运行模式
+        shell: bash
+        run: |
+          MODE="${{ inputs.mode || 'auto' }}"
+          if [ "$MODE" = "auto" ]; then
+            if [ "$HAS_CACHE" = "yes" ]; then MODE=quick; else MODE=full; fi
+          fi
+          echo "MODE=$MODE" >> $GITHUB_ENV
+          echo "本次模式：$MODE（缓存：$HAS_CACHE）"
+
+      - name: 拉取数据并打包
+        shell: bash
+        env:
+          FUT_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: |
+          python design/rebuild/auto_update.py --mode "$MODE"
+
+      - name: 发布到 Pages 与缓存
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          REL="assets_src/fc27_raw/release"
+          test -f "$REL/fut_squad_pack.zip" || { echo "数据包缺失"; exit 1; }
+          test -f "$REL/update_manifest.json" || { echo "清单缺失"; exit 1; }
+          VER=$(python -c "import json;print(json.load(open('$REL/update_manifest.json'))['version'])")
+
+          # gh-pages：只放 App 需要的 3 个文件
+          rm -rf /tmp/fut-pages && mkdir -p /tmp/fut-pages
+          cp "$REL/update_manifest.json" "$REL/fut_squad_pack.zip" /tmp/fut-pages/
+          cp "$REL/UPDATE_INFO.txt" /tmp/fut-pages/ 2>/dev/null || true
+          printf '' > /tmp/fut-pages/.nojekyll
+          cd /tmp/fut-pages
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "data $VER" || echo "Pages 无变更"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:gh-pages
+
+          # cache 分支：下次增量用（不含 48MB 包）
+          cd "$GITHUB_WORKSPACE"
+          rm -rf /tmp/fut-cache-out && mkdir -p /tmp/fut-cache-out
+          cp app/src/main/assets/pack/players.json app/src/main/assets/pack/meta.json \
+             app/src/main/assets/pack/photo_metrics.json /tmp/fut-cache-out/ 2>/dev/null || true
+          cp assets_src/fc27_raw/futgg_items.json assets_src/fc27_raw/rarity_map.json \
+             assets_src/fc27_raw/photo_manifest.json assets_src/fc27_raw/card_photo_manifest.json \
+             /tmp/fut-cache-out/ 2>/dev/null || true
+          cp app/src/main/assets/badges/index.json app/src/main/assets/badges/layout.json \
+             /tmp/fut-cache-out/ 2>/dev/null || true
+          cd /tmp/fut-cache-out
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "cache $VER" || echo "缓存无变更"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:cache
+
+          echo "已发布 Pages：https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/update_manifest.json"
+
+      - name: 输出摘要
+        shell: bash
+        run: |
+          cat assets_src/fc27_raw/release/UPDATE_INFO.txt >> $GITHUB_STEP_SUMMARY 2>/dev/null || true
