@@ -75,19 +75,62 @@ FACE_MAP = [('pace', 'facePace'), ('shooting', 'faceShooting'),
             ('defending', 'faceDefending'), ('physicality', 'facePhysicality')]
 
 # rarityName（小写）→ App frameKey，按优先级排序
-# （Thunderstruck ICON 先于 ICON；Ultimate Scream Hero 先于 Hero）
+# （Thunderstruck ICON 先于 ICON；Ultimate Scream Hero 先于 Scream/Hero）
 FRAME_RULES = [
     ('thunderstruck icon', 'ts_icon'),
-    ('icon', 'icon'),
-    ('scream', 'scream_hero'),
-    ('hero', 'heroes'),
+    ('ultimate scream hero', 'scream_hero'),
+    ('scream hero', 'scream_hero'),
     ('thunderstruck', 'thunderstruck'),
-    ('ones to watch', 'otw'),
     ('team of the week', 'totw'),
-    ('future stars', 'future_stars'),
     ('team of the year', 'toty'),
     ('toty', 'toty'),
+    ('team of the season', 'tots'),
+    ('tots', 'tots'),
+    ('fut champions', 'fut_champions'),
+    ('fut birthday', 'fut_birthday'),
+    ('winter wildcard', 'winter_wildcards'),
+    ('ones to watch', 'otw'),
+    ('future stars', 'future_stars'),
+    ('squad foundations', 'squad_foundations'),
+    ('showdown upgrade', 'showdown_upgrade'),
+    ('showdown', 'showdown'),
+    ('destined for glory', 'destined_for_glory'),
+    ('rttk', 'rttk'),
+    ('road to the final', 'rttf'),
+    ('potm', 'potm'),
+    ('hall of fut', 'hall_of_fut'),
+    ('fc heritage', 'fc_heritage'),
+    ('star performer', 'star_performer'),
+    ('flashback', 'flashback'),
+    ('fc pro live', 'fc_pro_live'),
+    ('ultimate scream', 'scream'),
+    ('scream', 'scream'),
+    ('icon', 'icon'),
+    ('hero', 'heroes'),
 ]
+
+# 纯金/银/铜底板稀有度：统一映射 gold（EA 底板本身分金银行颜色）
+_FRAME_BASE = {'rare', 'common', 'gold', 'silver', 'bronze', ''}
+
+
+def frame_key(rarity_name):
+    n = (rarity_name or '').strip().lower()
+    if not n or n in _FRAME_BASE:
+        return 'gold'
+    # Retro 复刻变体（Ultimate Scream Retro 20 / OTW Retro 等）卡板各不相同，
+    # 不并入主家族，直接按名称生成专属 key
+    if ' retro' in f' {n} ':
+        slug = re.sub(r'[^a-z0-9]+', '_', n).strip('_')
+        return slug or 'gold'
+    for frag, key in FRAME_RULES:
+        if frag in n:
+            return key
+    # 未知稀有度（未来新促销如 TOTY/TOTS/FUT Birthday 的变体等）：
+    # 生成专属 frameKey（fut.gg 稀有度页 slug 风格），配合
+    # fetch_frames.py 动态卡板下载 + App pack/frames/ 热加载自动配板；
+    # retro 等带变体后缀的也走这里，各自有独立卡板。
+    slug = re.sub(r'[^a-z0-9]+', '_', n).strip('_')
+    return slug or 'gold'
 
 
 def log(msg):
@@ -309,11 +352,16 @@ def obj_name(o):
 
 
 def photo_ids():
+    """可用的球员头像 ID 集：数据包目录 photo_pack/photos/（webp，全量）
+    优先，回退 APK assets pack/photos/（png，内置少量）。此前只扫 assets
+    导致 photoUrl 覆盖率不足 1%（手机上 95% 卡无头像）。"""
     s = set()
-    for f in glob.glob(os.path.join(PACK_DIR, 'photos', 'p*.png')):
-        m = re.search(r'p(\d+)\.png$', f)
-        if m:
-            s.add(int(m.group(1)))
+    for d, pat in ((os.path.join(RAW, 'photo_pack', 'photos'), 'p*.webp'),
+                   (os.path.join(PACK_DIR, 'photos'), 'p*.png')):
+        for f in glob.glob(os.path.join(d, pat)):
+            m = re.search(r'p(\d+)\.(?:webp|png)$', f)
+            if m:
+                s.add(int(m.group(1)))
     return s
 
 
@@ -438,7 +486,7 @@ def merge():
                         else 'https://game-assets.fut.gg/' + img_path.lstrip('/'))
             card_photo_manifest[str(item_ea)] = full_url
         photo_pid = base_ea if base_ea in photos else (item_ea if item_ea in photos else None)
-        photo_url = f'pack/photos/p{photo_pid}.png' if photo_pid else None
+        photo_url = f'pack/photos/p{photo_pid}.webp' if photo_pid else None
         rec = base_rec(base_ea, item_ea, display_name(it),
                        ((it.get('firstName') or '') + ' ' + (it.get('lastName') or '')).strip(),
                        it.get('overall') or 0,
@@ -483,7 +531,7 @@ def merge():
         full = ((e.get('firstName') or '') + ' ' + (e.get('lastName') or '')).strip()
         name = (e.get('commonName') or e.get('lastName') or full or 'Unknown').strip()
         avatar = e.get('avatarUrl') or ''
-        photo_url = f'pack/photos/p{pid}.png' if pid in photos else None
+        photo_url = f'pack/photos/p{pid}.webp' if pid in photos else None
         if avatar:
             # EA 官方头像无条件覆盖 fut.gg 卡面图：后者被 Cloudflare 挡，且是特殊卡专属图
             photo_manifest[str(pid)] = avatar
@@ -501,14 +549,8 @@ def merge():
 
     records.sort(key=lambda r: (-r['rating'], r['name']))
 
-    # 体积控制：银卡/铜卡（rating<75 且无特殊卡面）不写入 subStats（34 项明细），
-    # 详情页会优雅降级为只显示六维；金卡/特殊卡全量保留。整体体积约减半。
-    trimmed = 0
-    for r in records:
-        if r.get('subStats') and r['rating'] < 75 and r['frameKey'] == 'gold':
-            del r['subStats']
-            trimmed += 1
-    log(f'subStats trimmed for {trimmed} silver/bronze records')
+    # 小数据（34 项明细）全量保留：银铜卡由 fetch_substats_fix.py 补齐，
+    # 传奇/英雄/TS 传奇等 EA 库缺失的卡也由它从 fut.gg all-versions 补齐。
 
     out_path = os.path.join(PACK_DIR, 'players.json')
     old = os.path.join(RAW, 'players_v1_backup.json')
