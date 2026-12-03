@@ -156,7 +156,9 @@ def get_with_retry(url, parser, fetcher=http_get):
 def fetch_playstyles_catalog():
     cache = os.path.join(RAW, 'playstyles_catalog.json')
     if os.path.exists(cache):
-        return json.load(open(cache, encoding='utf-8'))
+        # JSON 落盘后键变字符串，必须转回 int 才能用 playStyleEaIds 查询
+        return {int(k): v for k, v in
+                json.load(open(cache, encoding='utf-8')).items()}
 
     def parse(txt):
         j = json.loads(txt)
