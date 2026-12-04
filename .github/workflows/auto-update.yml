@@ -6,7 +6,7 @@ name: FC27 数据自动更新
 on:
   # 每天北京时间 04:30（UTC 20:30）自动增量更新
   schedule:
-    - cron: '30 20 * * *'
+    - cron: '47 20 * * *'
   workflow_dispatch:
     inputs:
       mode:
