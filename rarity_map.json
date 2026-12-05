@@ -1,0 +1,224 @@
+{
+ "157": {
+  "name": "Thunderstruck ICON",
+  "frameKey": "r157",
+  "frameUrlPath": "2027/rarities-level-0-large/157.a669f6f4944a1e18209300c35197994569d6fb74a7abeef364fef518d3c63d84.png",
+  "smallUrlPath": "2027/rarities-level-0-small/157.82d8ec112561751e304b25bfea19b587688a97a2b99c80882a16761747bd5d9d.png"
+ },
+ "3": {
+  "name": "Team of the week",
+  "frameKey": "r3",
+  "frameUrlPath": "2027/rarities-level-3-large/3.8d10186879dd5b45cc2f71c7a4a2b525d10d0b9f82ea61e1623542185794860a.png",
+  "smallUrlPath": "2027/rarities-level-3-small/3.8d10186879dd5b45cc2f71c7a4a2b525d10d0b9f82ea61e1623542185794860a.png"
+ },
+ "12": {
+  "name": "Base Icon",
+  "frameKey": "r12",
+  "frameUrlPath": "2027/rarities-level-0-large/12.bfcdcd3305884da938cffb054b615c8c8f06c4e80160180dc1671a423bf24969.png",
+  "smallUrlPath": "2027/rarities-level-0-small/12.bfcdcd3305884da938cffb054b615c8c8f06c4e80160180dc1671a423bf24969.png"
+ },
+ "22": {
+  "name": "Destined for Glory",
+  "frameKey": "r22",
+  "frameUrlPath": "2027/rarities-level-0-large/22.681f8cc0c0b8263923c06b809a35aae08e8aa8935c006526c7a62f9e318da13d.png",
+  "smallUrlPath": "2027/rarities-level-0-small/22.45dd50067ae974c4f4d16946cd75f1ba2321fc9f66255a46fb66c81bb17119e9.png"
+ },
+ "50": {
+  "name": "UEFA Champions League RTTK",
+  "frameKey": "r50",
+  "frameUrlPath": "2027/rarities-level-0-large/50.023298d853f4926a1d070cddf050bbbf63a20861fc1603a94b47f1d1f3d9860c.png",
+  "smallUrlPath": "2027/rarities-level-0-small/50.036e3d73c85186544a2dd0069807fbf6219637c2e0de60288033ef11c3a82c2c.png"
+ },
+ "gold": {
+  "name": "Rare",
+  "frameKey": "gold",
+  "frameUrlPath": "2027/rarities-level-3-large/0.2bc4206d6031a959b4077ff2003606fe684cdf8f9de7138063ea96999d762785.png",
+  "smallUrlPath": "2027/rarities-level-3-small/0.2bc4206d6031a959b4077ff2003606fe684cdf8f9de7138063ea96999d762785.png"
+ },
+ "86": {
+  "name": "POTM LaLiga EA Sports",
+  "frameKey": "r86",
+  "frameUrlPath": "2027/rarities-level-0-large/86.40c6f402a13c2c37c892df1095aa680f88cda9d6fb4415aff7ef741cc5ca2c4c.png",
+  "smallUrlPath": "2027/rarities-level-0-small/86.40c6f402a13c2c37c892df1095aa680f88cda9d6fb4415aff7ef741cc5ca2c4c.png"
+ },
+ "33": {
+  "name": "Thunderstruck",
+  "frameKey": "r33",
+  "frameUrlPath": "2027/rarities-level-0-large/33.26d527b1ba61524435971d0006214ce75af3d831230c3e470651b94b4a4e72e8.png",
+  "smallUrlPath": "2027/rarities-level-0-small/33.baa5e413316203b0d4f43d6e21795f4563901f19aca2caf596a2b3b3ef37278b.png"
+ },
+ "31": {
+  "name": "UEFA Women's Champions League RTTK",
+  "frameKey": "r31",
+  "frameUrlPath": "2027/rarities-level-0-large/31.2e2f60825ef3daa99f76bdf975b45044d8fa6bb53105accd6625f0b73b27ca51.png",
+  "smallUrlPath": "2027/rarities-level-0-small/31.099ce4cc932a4a9a794e6764cd787b40edf5811cca1232ac350b25e5c575bfa9.png"
+ },
+ "161": {
+  "name": "Champion International Icon",
+  "frameKey": "r161",
+  "frameUrlPath": "2027/rarities-level-0-large/161.41aa419a606eb230265e8a035a76fad484c3ac2fc0be60e55b51c4a71984a0cc.png",
+  "smallUrlPath": "2027/rarities-level-0-small/161.41aa419a606eb230265e8a035a76fad484c3ac2fc0be60e55b51c4a71984a0cc.png"
+ },
+ "151": {
+  "name": "Ultimate Scream",
+  "frameKey": "r151",
+  "frameUrlPath": "2027/rarities-level-0-large/151.25bb2ed40f51d5bfcdf834b6a2e7c1e35f9d4cdc8f76908b3533f8aa8490b536.png",
+  "smallUrlPath": "2027/rarities-level-0-small/151.cf0465de3c6dbd28872d9536181c2524537a1c4b43e6bff3f8bf81ce3850da17.png"
+ },
+ "168": {
+  "name": "Ultimate Scream Hero",
+  "frameKey": "r168",
+  "frameUrlPath": "2027/rarities-level-0-large/168.f8ee944b12fe7437824a9ef9cecebfa5911144e2fb99c11ed4ce05ea35f432db.png",
+  "smallUrlPath": "2027/rarities-level-0-small/168.7d16f61216d21e1f265f67add3692d5c13237f6bb9608a2175d1924d8c1f44e6.png"
+ },
+ "18": {
+  "name": "PL Barclaysmen Hero",
+  "frameKey": "r18",
+  "frameUrlPath": "2027/rarities-level-0-large/18.6cae88f362903fbd76a019ed826ee8c11257f5a1eccda058d2f3d589497f1624.png",
+  "smallUrlPath": "2027/rarities-level-0-small/18.7525c4e2a0839dd56b0f1be89a6bf7d95cfdfe79095a59689f2178ee0874a01a.png"
+ },
+ "10": {
+  "name": "Hall of FUT: Unleashed",
+  "frameKey": "r10",
+  "frameUrlPath": "2027/rarities-level-0-large/10.b575571e1d9ee7b1306718aa80f8402dd78a4468957f2563e782e5c6fabf5708.png",
+  "smallUrlPath": "2027/rarities-level-0-small/10.b575571e1d9ee7b1306718aa80f8402dd78a4468957f2563e782e5c6fabf5708.png"
+ },
+ "177": {
+  "name": "POTM Liga F",
+  "frameKey": "r177",
+  "frameUrlPath": "2027/rarities-level-0-large/177.88f85522b6723d781dbed81b6d90c7396ed99636860ca2d9f0724de33dd48cb7.png",
+  "smallUrlPath": "2027/rarities-level-0-small/177.88f85522b6723d781dbed81b6d90c7396ed99636860ca2d9f0724de33dd48cb7.png"
+ },
+ "71": {
+  "name": "Future Stars",
+  "frameKey": "r71",
+  "frameUrlPath": "2027/rarities-level-0-large/71.1cc0648615e09c1eb533770249c32b11cb62a8bf7d185af8fb646c1fecba8257.png",
+  "smallUrlPath": "2027/rarities-level-0-small/71.404220c8bd2b6b020f6ae3afa5e22d5357afa73a0f911a80e4f1443e31cb29e0.png"
+ },
+ "103": {
+  "name": "FC Heritage",
+  "frameKey": "r103",
+  "frameUrlPath": "2027/rarities-level-0-large/103.d0a1b07a7b79d33b9ab60d8490655479abeb214aa025c0a0b443afa6f2e20e2b.png",
+  "smallUrlPath": "2027/rarities-level-0-small/103.d0a1b07a7b79d33b9ab60d8490655479abeb214aa025c0a0b443afa6f2e20e2b.png"
+ },
+ "72": {
+  "name": "Base Hero",
+  "frameKey": "r72",
+  "frameUrlPath": "2027/rarities-level-0-large/72.d77e4f522b688dfc90bd70cdaeadd9350dfdfa4ea324a28497963f1197577c53.png",
+  "smallUrlPath": "2027/rarities-level-0-small/72.d77e4f522b688dfc90bd70cdaeadd9350dfdfa4ea324a28497963f1197577c53.png"
+ },
+ "21": {
+  "name": "PL Barclaysmen ICON",
+  "frameKey": "r21",
+  "frameUrlPath": "2027/rarities-level-0-large/21.5c33cdc87c121b58f0d5ecd5832afd0c21be7d1ea0cdecb1c1f977ff489f9f23.png",
+  "smallUrlPath": "2027/rarities-level-0-small/21.66fbbb510418bee220f4c07a4921de368b57b70b476807dfc5df834380d0a8e4.png"
+ },
+ "8": {
+  "name": "Star Performer",
+  "frameKey": "r8",
+  "frameUrlPath": "2027/rarities-level-0-large/8.ee11da414dd862734720de5d5981f5834e4558661f0205c871a8177e0017b676.png",
+  "smallUrlPath": "2027/rarities-level-0-small/8.ee11da414dd862734720de5d5981f5834e4558661f0205c871a8177e0017b676.png"
+ },
+ "51": {
+  "name": "Flashback",
+  "frameKey": "r51",
+  "frameUrlPath": "2027/rarities-level-0-large/51.737642318ef7e5e6506bf8c0c5181c7a6059dffdf4ec0be58fb0ae1b09d2e7b7.png",
+  "smallUrlPath": "2027/rarities-level-0-small/51.737642318ef7e5e6506bf8c0c5181c7a6059dffdf4ec0be58fb0ae1b09d2e7b7.png"
+ },
+ "9": {
+  "name": "Base Hall of FUT",
+  "frameKey": "r9",
+  "frameUrlPath": "2027/rarities-level-0-large/9.a0d3e794f46c3808fb6304d31e754307e321233073312e46e06ead0018f57826.png",
+  "smallUrlPath": "2027/rarities-level-0-small/9.a0d3e794f46c3808fb6304d31e754307e321233073312e46e06ead0018f57826.png"
+ },
+ "105": {
+  "name": "UEFA Conference League RTTK",
+  "frameKey": "r105",
+  "frameUrlPath": "2027/rarities-level-0-large/105.2478db43686e5885534b5e5d7919a3b3592e3240892dd650e12159cf591fc956.png",
+  "smallUrlPath": "2027/rarities-level-0-small/105.a729f663160164c36362c5fff8ee01748dd036e5a816841ef6a45e4a325cbadf.png"
+ },
+ "150": {
+  "name": "Ones to Watch",
+  "frameKey": "r150",
+  "frameUrlPath": "2027/rarities-level-0-large/150.a1b6faa80553d8c0e0998e19d009db958b8b07b9814a85126b443c1b7e5e7487.png",
+  "smallUrlPath": "2027/rarities-level-0-small/150.9e89e8dcdeef273ba3db2b0c7acf027963ff0d02660634c1ad2cd1aed7f36850.png"
+ },
+ "42": {
+  "name": "POTM Bundesliga",
+  "frameKey": "r42",
+  "frameUrlPath": "2027/rarities-level-0-large/42.72384b5eb7506cd558d7ee4270e17302507e32650b4e4cce80293581272f9425.png",
+  "smallUrlPath": "2027/rarities-level-0-small/42.72384b5eb7506cd558d7ee4270e17302507e32650b4e4cce80293581272f9425.png"
+ },
+ "46": {
+  "name": "UEFA Europa League RTTK",
+  "frameKey": "r46",
+  "frameUrlPath": "2027/rarities-level-0-large/46.9d0d4c5814c623310ebd633c1112563b87161c7f4a8e44c2039200d93593817a.png",
+  "smallUrlPath": "2027/rarities-level-0-small/46.b2ec0c1f54f24df0bf30a058180ecbd54a320b5931dc4d47970c5353b0f088b9.png"
+ },
+ "57": {
+  "name": "Showdown Upgrade",
+  "frameKey": "r57",
+  "frameUrlPath": "2027/rarities-level-0-large/57.45e099b465c8e79101ff4e43cb571ee5b58ad4c81c5f1de38f8397711cc5a676.png",
+  "smallUrlPath": "2027/rarities-level-0-small/57.885becb7c4fe1f867bede4f8ede706294c441fa8cab91e870a6b38e9b7f08cae.png"
+ },
+ "114": {
+  "name": "POTM Serie A",
+  "frameKey": "r114",
+  "frameUrlPath": "2027/rarities-level-0-large/114.55c3cba75f9d4fa59932c14f503cc9ad50401cc3551f356dcce12bc5a7fa3899.png",
+  "smallUrlPath": "2027/rarities-level-0-small/114.55c3cba75f9d4fa59932c14f503cc9ad50401cc3551f356dcce12bc5a7fa3899.png"
+ },
+ "58": {
+  "name": "Showdown",
+  "frameKey": "r58",
+  "frameUrlPath": "2027/rarities-level-0-large/58.92951937933f59caf3a119a3f74c30719bee310f879930aac00f06a5eb5fc650.png",
+  "smallUrlPath": "2027/rarities-level-0-small/58.2cdede6b5780d1da1500941a2d00a4836d60f17dad197cdad03bb3fcdeb97056.png"
+ },
+ "79": {
+  "name": "POTM Ligue 1",
+  "frameKey": "r79",
+  "frameUrlPath": "2027/rarities-level-0-large/79.06c34ce5fa2f351f0b827d57b2116b1abf4af6e042be7965d1ee1a05bf4e597d.png",
+  "smallUrlPath": "2027/rarities-level-0-small/79.06c34ce5fa2f351f0b827d57b2116b1abf4af6e042be7965d1ee1a05bf4e597d.png"
+ },
+ "87": {
+  "name": "Squad Foundations",
+  "frameKey": "r87",
+  "frameUrlPath": "2027/rarities-level-0-large/87.ac798fa823433611bba06a89919d6d9d223af203ffad8a34cf2889fa74ebf12e.png",
+  "smallUrlPath": "2027/rarities-level-0-small/87.ac798fa823433611bba06a89919d6d9d223af203ffad8a34cf2889fa74ebf12e.png"
+ },
+ "43": {
+  "name": "POTM Premier League",
+  "frameKey": "r43",
+  "frameUrlPath": "2027/rarities-level-0-large/43.5d2dc0a3dbfe139573e85227bdd299727146169f1c4e9417b8ec15192aac0260.png",
+  "smallUrlPath": "2027/rarities-level-0-small/43.5d2dc0a3dbfe139573e85227bdd299727146169f1c4e9417b8ec15192aac0260.png"
+ },
+ "silver": {
+  "name": "Rare",
+  "frameKey": "gold",
+  "frameUrlPath": "2027/rarities-level-3-large/0.2bc4206d6031a959b4077ff2003606fe684cdf8f9de7138063ea96999d762785.png",
+  "smallUrlPath": "2027/rarities-level-3-small/0.2bc4206d6031a959b4077ff2003606fe684cdf8f9de7138063ea96999d762785.png"
+ },
+ "62": {
+  "name": "FC Pro Live",
+  "frameKey": "r62",
+  "frameUrlPath": "2027/rarities-level-0-large/62.927c2cf16a80fced99577b3fdacd09cc3bc6b5b22658e8dc7253e488acdc8488.png",
+  "smallUrlPath": "2027/rarities-level-0-small/62.ec99ee07fc69436a842aedc48fee1e15a10d9f2c832c925e38d43f4d78044ef8.png"
+ },
+ "bronze": {
+  "name": "Rare",
+  "frameKey": "gold",
+  "frameUrlPath": "2027/rarities-level-3-large/0.2bc4206d6031a959b4077ff2003606fe684cdf8f9de7138063ea96999d762785.png",
+  "smallUrlPath": "2027/rarities-level-3-small/0.2bc4206d6031a959b4077ff2003606fe684cdf8f9de7138063ea96999d762785.png"
+ },
+ "17": {
+  "name": "Premier League Barclaysmen",
+  "frameKey": "r17",
+  "frameUrlPath": "2027/rarities-level-0-large/17.d15559b7b66597a5e4344e9f759c6aa3d6004d93bb2c034323d7b6db4f421cda.png",
+  "smallUrlPath": "2027/rarities-level-0-small/17.112f7f421ce38e3ac83ee8ae0b4894759036666dce56958df1f382c870a17515.png"
+ },
+ "19": {
+  "name": "FUT Champions",
+  "frameKey": "r19",
+  "frameUrlPath": "2027/rarities-level-0-large/19.c9b866cc42afd635edbd488d4998be7870b2d4b5e9626ab42db46bc3b26320de.png",
+  "smallUrlPath": "2027/rarities-level-0-small/19.c9b866cc42afd635edbd488d4998be7870b2d4b5e9626ab42db46bc3b26320de.png"
+ }
+}
