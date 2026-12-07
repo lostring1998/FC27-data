@@ -40,7 +40,7 @@ PACK = os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'pack')
 OUT = os.path.join(RAW, 'release')
 ZIP_PATH = os.path.join(OUT, 'fut_squad_pack.zip')
 MANIFEST_PATH = os.path.join(OUT, 'update_manifest.json')
-VERSION = time.strftime('fc27.%Y%m%d')
+VERSION = time.strftime('fc27.%Y%m%d.%H%M')
 PHOTO_QUALITY = 60  # 保持 200px 原尺寸，仅降 quality（锚点按像素，禁止缩放）
 FRAME_QUALITY = 82  # 卡板 PNG→WEBP 质量（33 张 30.8MB→3.7MB，省 88%）
 
