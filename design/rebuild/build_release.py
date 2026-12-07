@@ -19,6 +19,7 @@
 zip 内结构：
   pack/players.json          全量球员数据（photoUrl 已兜底回填）
   pack/photo_metrics.json    图片锚点
+  pack/frame_insets.json     卡板内边界/照片起点锚点（新增卡板必须随包更新）
   pack/meta.json             数据包版本信息
   pack/photos/p<id>.webp     普通球员头像（EA，200px q60）
   pack/card_photos/<item>.webp  特殊卡半身像（fut.gg）
@@ -103,13 +104,17 @@ def backfill_photo_urls(players_path, photo_dir, manifest_path):
 
 
 def recompress_photo(src_path, quality):
-    """保持原尺寸重编码 webp，返回字节；失败则回退原始字节。"""
+    """保持原尺寸 + 透明通道重编码 webp，返回字节；失败则回退原始字节。
+
+    convert('RGB') 会把 EA 头像的透明底压成黑底（旧包 7136 张全中招），
+    必须保留 RGBA；exact=True 防止 PIL 把全透明像素的 RGB 预乘/清零。
+    """
     try:
         from PIL import Image
         with Image.open(src_path) as im:
-            im = im.convert('RGB')
+            im = im.convert('RGBA')
             buf = io.BytesIO()
-            im.save(buf, 'WEBP', quality=quality, method=4)
+            im.save(buf, 'WEBP', quality=quality, method=4, exact=True)
             data = buf.getvalue()
         if len(data) < 500:
             raise ValueError('too small')
@@ -150,6 +155,12 @@ def main():
 
     entries = []
     entries.append(('pack/players.json', players_pack))
+
+    # 卡板锚点必须随包下发：新增稀有度（如 r17/r18/r19/r21）只更新卡板不更新锚点
+    # 会让头像/胶囊/金标全部错位。App 端优先读 filesDir/pack/frame_insets.json。
+    src_insets = os.path.join(PACK, 'frame_insets.json')
+    if os.path.exists(src_insets):
+        entries.append(('pack/frame_insets.json', src_insets))
 
     # 锚点：新数据包优先（4475 条，key 纯数字），回退内置旧版
     src_metrics = os.path.join(photo_pack, 'photo_metrics.json')
