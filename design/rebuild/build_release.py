@@ -41,6 +41,7 @@ ZIP_PATH = os.path.join(OUT, 'fut_squad_pack.zip')
 MANIFEST_PATH = os.path.join(OUT, 'update_manifest.json')
 VERSION = time.strftime('fc27.%Y%m%d')
 PHOTO_QUALITY = 60  # 保持 200px 原尺寸，仅降 quality（锚点按像素，禁止缩放）
+FRAME_QUALITY = 82  # 卡板 PNG→WEBP 质量（33 张 30.8MB→3.7MB，省 88%）
 
 
 def sha256_file(path):
@@ -118,6 +119,23 @@ def recompress_photo(src_path, quality):
             return f.read()
 
 
+def frame_to_webp(src_path, quality):
+    """卡板 PNG 转 RGBA WEBP，返回 (打包名, 字节)；失败回退原 PNG。"""
+    try:
+        from PIL import Image
+        with Image.open(src_path) as im:
+            im = im.convert('RGBA')
+            buf = io.BytesIO()
+            im.save(buf, 'WEBP', quality=quality, method=4, exact=True)
+            data = buf.getvalue()
+        if len(data) < 500:
+            raise ValueError('too small')
+        return os.path.basename(src_path)[:-4] + '.webp', data
+    except Exception:  # noqa: BLE001
+        with open(src_path, 'rb') as f:
+            return os.path.basename(src_path), f.read()
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     photo_pack = os.path.join(RAW, 'photo_pack')
@@ -168,12 +186,15 @@ def main():
                 continue
             card_entries.append((f'pack/card_photos/{name}', os.path.join(card_dir, name)))
 
-    # ---- 3) 动态卡板 ----
+    # ---- 3) 动态卡板：PNG→WEBP(q82)，体积 30.8MB→3.7MB ----
     dyn_dir = os.path.join(RAW, 'dynamic_frames')
+    frame_bytes = {}
     if os.path.isdir(dyn_dir):
         for name in sorted(os.listdir(dyn_dir)):
             if name.endswith('.png') and not name.endswith('.raw.png'):
-                entries.append((f'pack/frames/{name}', os.path.join(dyn_dir, name)))
+                pack_name, data = frame_to_webp(os.path.join(dyn_dir, name), FRAME_QUALITY)
+                frame_bytes[pack_name] = data
+    print(f'动态卡板打包 {len(frame_bytes)} 张（q{FRAME_QUALITY}）')
 
     # 注：徽章库（badges/）不打入数据包——体积 29MB 会顶破 GitHub 100MB 上限，
     #     且新徽章（含 1v1_close_down_plus）已随 APK 内置资源下发，无需热更新。
@@ -197,6 +218,8 @@ def main():
             z.write(src, rel, compress_type=compress_type_for(rel))
         for name, data in photo_bytes.items():
             z.writestr(f'pack/photos/{name}', data, compress_type=zipfile.ZIP_STORED)
+        for name, data in frame_bytes.items():
+            z.writestr(f'pack/frames/{name}', data, compress_type=zipfile.ZIP_STORED)
         for rel, src in card_entries:
             z.write(src, rel, compress_type=compress_type_for(rel))
     os.remove(meta_path)
