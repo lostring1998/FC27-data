@@ -120,10 +120,11 @@ def main():
         json.dump(cache, open(CACHE, 'w', encoding='utf-8'), ensure_ascii=False)
         fp.log(f'抓取完成，缓存 {len(cache)} 个球员')
 
-    # 写回
+    # 写回（注意：json 序列化会把内层 int key 转成 str，必须用 str(iid) 查询）
     fixed, missing, unchanged = 0, 0, 0
     for r, iid, bid in targets:
-        sub = cache.get(str(bid), {}).get(iid)
+        versions = cache.get(str(bid), {})
+        sub = versions.get(str(iid)) or versions.get(iid)
         if not sub:
             missing += 1
             continue
