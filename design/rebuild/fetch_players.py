@@ -38,6 +38,8 @@ ROOT = os.environ.get('FUT_ROOT') or os.path.dirname(os.path.dirname(os.path.dir
     os.path.abspath(__file__))))
 RAW = os.path.join(ROOT, 'assets_src', 'fc27_raw')
 PACK_DIR = os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'pack')
+# 特殊卡真实细分属性缓存：{itemId: subStats}，由 fetch_substats_allversions.py 生成
+allversions_sub = {}
 UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36')
 
@@ -380,6 +382,16 @@ def merge():
     ps_cat = fetch_playstyles_catalog()
     futgg = fetch_futgg_players()
     ea = fetch_ea_ratings()
+    # 特殊卡真实细分属性缓存（fetch_substats_allversions.py 生成）：
+    # {basePlayerEaId: {itemId: subStats}}，展平成 {itemId: subStats} 供合并使用。
+    global allversions_sub
+    allversions_sub = {}
+    av_cache = os.path.join(RAW, 'allversions_substats.json')
+    if os.path.exists(av_cache):
+        for _base, _versions in json.load(open(av_cache, encoding='utf-8')).items():
+            for _iid, _sub in _versions.items():
+                allversions_sub[int(_iid)] = _sub
+        log(f'allversions substats cache: {len(allversions_sub)} 张特殊卡')
     # 价格：fetch_prices.py 生成的 R2 价格索引（PC 优先 + PS5 兜底）。
     # JSON 读回的 key 是字符串，必须转 int 才能用 eaId 查询。
     pcache = os.path.join(RAW, 'prices.json')
@@ -471,6 +483,13 @@ def merge():
         sub = {}
         if e:
             sub = sub_from_ea(e.get('stats') or {})
+        # 特殊卡修正：EA 库只有基础球员，按 basePlayerEaId 匹配会把
+        # 基础卡细分属性错套到特殊卡上。allversions_substats.json 缓存了
+        # 每个特殊卡版本（game=27 + 自身 eaId）的官方 attributeXxx，优先使用。
+        if item_ea != base_ea:
+            cached = allversions_sub.get(item_ea)
+            if cached:
+                sub = cached
         if not sub:
             unmatched_stats += 1
 
