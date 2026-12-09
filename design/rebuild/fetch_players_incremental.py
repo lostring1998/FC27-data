@@ -465,6 +465,27 @@ def main():
         updated += 1
     records = sorted(rec_by_item.values(),
                      key=lambda r: (-r['rating'], r['name']))
+
+    # 特殊卡细分属性兜底：缓存里存的是每个特殊卡版本 game=27 的官方属性，
+    # 覆盖掉可能从基础卡继承来的错误 subStats（全量脚本已内置同样逻辑）。
+    av_path = os.path.join(fp.RAW, 'allversions_substats.json')
+    if os.path.exists(av_path):
+        av = json.load(open(av_path, encoding='utf-8'))
+        sub_by_item = {}
+        for versions in av.values():
+            for iid, sub in versions.items():
+                sub_by_item[int(iid)] = sub
+        fixed = 0
+        for r in records:
+            if r.get('itemId') == r.get('playerId'):
+                continue
+            sub = sub_by_item.get(r.get('itemId'))
+            if sub and sub != r.get('subStats'):
+                r['subStats'] = sub
+                fixed += 1
+        if fixed:
+            fp.log(f'特殊卡 subStats 缓存覆盖 {fixed} 张')
+
     with open(PLAYERS_PATH, 'w', encoding='utf-8') as f:
         json.dump(records, f, ensure_ascii=False, separators=(',', ':'))
     size_mb = os.path.getsize(PLAYERS_PATH) / 1e6
