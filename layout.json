@@ -1,0 +1,3600 @@
+{
+ "nations": {
+  "Albania": [
+   72.2,
+   43.0
+  ],
+  "Algeria": [
+   72.2,
+   43.0
+  ],
+  "Andorra": [
+   72.2,
+   43.0
+  ],
+  "Angola": [
+   72.2,
+   43.0
+  ],
+  "Antigua & Barbuda": [
+   72.2,
+   43.0
+  ],
+  "Argentina": [
+   72.2,
+   43.0
+  ],
+  "Armenia": [
+   72.2,
+   43.0
+  ],
+  "Australia": [
+   72.2,
+   43.0
+  ],
+  "Austria": [
+   72.2,
+   43.0
+  ],
+  "Azerbaijan": [
+   72.2,
+   43.0
+  ],
+  "Barbados": [
+   72.2,
+   43.0
+  ],
+  "Belarus": [
+   72.2,
+   43.0
+  ],
+  "Belgium": [
+   72.2,
+   43.0
+  ],
+  "Benin": [
+   72.2,
+   43.0
+  ],
+  "Bolivia": [
+   72.2,
+   43.0
+  ],
+  "Bosnia Herzegovina": [
+   72.2,
+   43.0
+  ],
+  "Brazil": [
+   72.2,
+   43.0
+  ],
+  "Bulgaria": [
+   72.2,
+   43.0
+  ],
+  "Burkina Faso": [
+   72.2,
+   43.0
+  ],
+  "Burundi": [
+   72.2,
+   43.0
+  ],
+  "CAR": [
+   72.2,
+   43.0
+  ],
+  "Cameroon": [
+   72.2,
+   43.0
+  ],
+  "Canada": [
+   72.2,
+   43.0
+  ],
+  "Cape Verde Islands": [
+   72.2,
+   43.0
+  ],
+  "Chad": [
+   72.2,
+   43.0
+  ],
+  "Chile": [
+   72.2,
+   43.0
+  ],
+  "China PR": [
+   72.2,
+   43.0
+  ],
+  "Chinese Taipei": [
+   72.2,
+   43.0
+  ],
+  "Colombia": [
+   72.2,
+   43.0
+  ],
+  "Comoros": [
+   72.2,
+   43.0
+  ],
+  "Congo": [
+   72.2,
+   43.0
+  ],
+  "Costa Rica": [
+   72.2,
+   43.0
+  ],
+  "Croatia": [
+   72.2,
+   43.0
+  ],
+  "Cuba": [
+   72.2,
+   43.0
+  ],
+  "Cyprus": [
+   72.2,
+   43.0
+  ],
+  "Czech Republic": [
+   72.2,
+   43.0
+  ],
+  "DR Congo": [
+   72.2,
+   43.0
+  ],
+  "Denmark": [
+   72.2,
+   43.0
+  ],
+  "Dominican Republic": [
+   72.2,
+   43.0
+  ],
+  "Ecuador": [
+   81.3,
+   43.0
+  ],
+  "Egypt": [
+   72.2,
+   43.0
+  ],
+  "El Salvador": [
+   72.2,
+   43.0
+  ],
+  "England": [
+   72.2,
+   43.0
+  ],
+  "Equatorial Guinea": [
+   72.2,
+   43.0
+  ],
+  "Eritrea": [
+   69.9,
+   43.0
+  ],
+  "Estonia": [
+   72.2,
+   43.0
+  ],
+  "FYR Macedonia": [
+   72.2,
+   43.0
+  ],
+  "Faroe Islands": [
+   72.2,
+   43.0
+  ],
+  "Finland": [
+   72.2,
+   43.0
+  ],
+  "France": [
+   72.2,
+   43.0
+  ],
+  "Gabon": [
+   72.2,
+   43.0
+  ],
+  "Gambia": [
+   72.2,
+   43.0
+  ],
+  "Georgia": [
+   72.2,
+   43.0
+  ],
+  "Germany": [
+   72.2,
+   43.0
+  ],
+  "Ghana": [
+   72.2,
+   43.0
+  ],
+  "Greece": [
+   72.2,
+   43.0
+  ],
+  "Grenada": [
+   72.2,
+   43.0
+  ],
+  "Guatemala": [
+   72.2,
+   43.0
+  ],
+  "Guinea": [
+   72.2,
+   43.0
+  ],
+  "Guinea Bissau": [
+   72.2,
+   43.0
+  ],
+  "Guyana": [
+   72.2,
+   43.0
+  ],
+  "Haiti": [
+   72.2,
+   43.0
+  ],
+  "Honduras": [
+   72.2,
+   43.0
+  ],
+  "Hong Kong": [
+   72.2,
+   43.0
+  ],
+  "Hungary": [
+   72.2,
+   43.0
+  ],
+  "Iceland": [
+   72.2,
+   43.0
+  ],
+  "India": [
+   72.2,
+   43.0
+  ],
+  "Indonesia": [
+   72.2,
+   43.0
+  ],
+  "Iran": [
+   72.2,
+   43.0
+  ],
+  "Iraq": [
+   72.2,
+   43.0
+  ],
+  "Israel": [
+   72.2,
+   43.0
+  ],
+  "Italy": [
+   72.2,
+   43.0
+  ],
+  "Ivory Coast": [
+   72.2,
+   43.0
+  ],
+  "Jamaica": [
+   72.2,
+   43.0
+  ],
+  "Japan": [
+   72.2,
+   43.0
+  ],
+  "Jordan": [
+   72.2,
+   43.0
+  ],
+  "Kazakhstan": [
+   72.2,
+   43.0
+  ],
+  "Kenya": [
+   72.2,
+   43.0
+  ],
+  "Korea Republic": [
+   72.2,
+   43.0
+  ],
+  "Kosovo": [
+   72.2,
+   43.0
+  ],
+  "Latvia": [
+   72.2,
+   43.0
+  ],
+  "Lebanon": [
+   72.2,
+   43.0
+  ],
+  "Liberia": [
+   72.2,
+   43.0
+  ],
+  "Libya": [
+   72.2,
+   43.0
+  ],
+  "Lithuania": [
+   72.2,
+   43.0
+  ],
+  "Luxemburg": [
+   72.2,
+   43.0
+  ],
+  "Madagascar": [
+   72.2,
+   43.0
+  ],
+  "Malawi": [
+   72.2,
+   43.0
+  ],
+  "Mali": [
+   72.2,
+   43.0
+  ],
+  "Malta": [
+   72.2,
+   43.0
+  ],
+  "Mauritania": [
+   72.2,
+   43.0
+  ],
+  "Mexico": [
+   72.2,
+   43.0
+  ],
+  "Moldova": [
+   72.2,
+   43.0
+  ],
+  "Montenegro": [
+   72.2,
+   43.0
+  ],
+  "Morocco": [
+   72.2,
+   43.0
+  ],
+  "Mozambique": [
+   72.2,
+   43.0
+  ],
+  "Namibia": [
+   72.2,
+   43.0
+  ],
+  "Netherlands": [
+   72.2,
+   43.0
+  ],
+  "Netherlands Antilles": [
+   72.2,
+   43.0
+  ],
+  "New Caledonia": [
+   69.9,
+   43.0
+  ],
+  "New Zealand": [
+   72.2,
+   43.0
+  ],
+  "Niger": [
+   72.2,
+   43.0
+  ],
+  "Nigeria": [
+   72.2,
+   43.0
+  ],
+  "Northern Ireland": [
+   72.2,
+   43.0
+  ],
+  "Norway": [
+   72.2,
+   43.0
+  ],
+  "Pakistan": [
+   72.2,
+   43.0
+  ],
+  "Palestinian Authority": [
+   72.2,
+   43.0
+  ],
+  "Panama": [
+   72.2,
+   43.0
+  ],
+  "Paraguay": [
+   72.2,
+   43.0
+  ],
+  "Peru": [
+   72.2,
+   43.0
+  ],
+  "Philippines": [
+   72.2,
+   43.0
+  ],
+  "Poland": [
+   72.2,
+   43.0
+  ],
+  "Portugal": [
+   72.2,
+   43.0
+  ],
+  "Republic of Ireland": [
+   72.2,
+   43.0
+  ],
+  "Romania": [
+   72.2,
+   43.0
+  ],
+  "Russia": [
+   72.2,
+   43.0
+  ],
+  "Rwanda": [
+   72.2,
+   43.0
+  ],
+  "Saudi Arabia": [
+   72.2,
+   43.0
+  ],
+  "Scotland": [
+   72.2,
+   43.0
+  ],
+  "Senegal": [
+   72.2,
+   43.0
+  ],
+  "Serbia": [
+   72.2,
+   43.0
+  ],
+  "Sierra Leone": [
+   72.2,
+   43.0
+  ],
+  "Slovakia": [
+   72.2,
+   43.0
+  ],
+  "Slovenia": [
+   72.2,
+   43.0
+  ],
+  "Somalia": [
+   69.9,
+   43.0
+  ],
+  "South Africa": [
+   72.2,
+   43.0
+  ],
+  "Spain": [
+   72.2,
+   43.0
+  ],
+  "St Kitts Nevis": [
+   72.2,
+   43.0
+  ],
+  "St Lucia": [
+   72.2,
+   43.0
+  ],
+  "Suriname": [
+   72.2,
+   43.0
+  ],
+  "Sweden": [
+   72.2,
+   43.0
+  ],
+  "Switzerland": [
+   47.0,
+   43.0
+  ],
+  "Syria": [
+   72.2,
+   43.0
+  ],
+  "Tanzania": [
+   72.2,
+   43.0
+  ],
+  "Thailand": [
+   72.2,
+   43.0
+  ],
+  "Togo": [
+   72.2,
+   43.0
+  ],
+  "Trinidad & Tobago": [
+   72.2,
+   43.0
+  ],
+  "Tunisia": [
+   72.2,
+   43.0
+  ],
+  "Türkiye": [
+   72.2,
+   43.0
+  ],
+  "Uganda": [
+   72.2,
+   43.0
+  ],
+  "Ukraine": [
+   72.2,
+   43.0
+  ],
+  "United Arab Emirates": [
+   72.2,
+   43.0
+  ],
+  "United States": [
+   72.2,
+   43.0
+  ],
+  "Uruguay": [
+   72.2,
+   43.0
+  ],
+  "Uzbekistan": [
+   72.2,
+   43.0
+  ],
+  "Vanuatu": [
+   72.2,
+   43.0
+  ],
+  "Venezuela": [
+   72.2,
+   43.0
+  ],
+  "Wales": [
+   72.2,
+   43.0
+  ],
+  "Zambia": [
+   72.2,
+   43.0
+  ],
+  "Zimbabwe": [
+   72.2,
+   43.0
+  ]
+ },
+ "leagues": {
+  "1A Pro League": [
+   64.0,
+   64.0
+  ],
+  "3. Liga": [
+   62.5,
+   64.0
+  ],
+  "3F Superliga": [
+   103.5,
+   64.0
+  ],
+  "Allsvenskan": [
+   51.0,
+   64.0
+  ],
+  "Arkema Première Ligue": [
+   36.5,
+   64.0
+  ],
+  "Barclays Women’s Super League": [
+   140.5,
+   64.0
+  ],
+  "Bundesliga": [
+   64.0,
+   64.0
+  ],
+  "Bundesliga 2": [
+   64.0,
+   64.0
+  ],
+  "CONMEBOL Libertadores": [
+   81.5,
+   64.0
+  ],
+  "CONMEBOL Sudamericana": [
+   80.0,
+   64.0
+  ],
+  "Calcio A Femminile": [
+   55.5,
+   64.0
+  ],
+  "Ceska Liga Žen": [
+   55.5,
+   64.0
+  ],
+  "Chinese Football Association Super League": [
+   132.0,
+   64.0
+  ],
+  "Credit Suisse Super League": [
+   67.0,
+   64.0
+  ],
+  "EFL Championship": [
+   50.0,
+   64.0
+  ],
+  "EFL League One": [
+   50.0,
+   64.0
+  ],
+  "EFL League Two": [
+   50.0,
+   64.0
+  ],
+  "Eliteserien": [
+   142.0,
+   64.0
+  ],
+  "Eredivisie": [
+   64.5,
+   64.0
+  ],
+  "Finnliiga": [
+   50.0,
+   64.0
+  ],
+  "Google Pixel Frauen-Bundesliga": [
+   64.0,
+   64.0
+  ],
+  "Hellas Liga": [
+   54.0,
+   64.0
+  ],
+  "Icons": [
+   54.5,
+   64.0
+  ],
+  "Indian Super League": [
+   65.0,
+   64.0
+  ],
+  "Isuzu UTE A League": [
+   37.5,
+   64.0
+  ],
+  "K League 1": [
+   53.0,
+   64.0
+  ],
+  "LALIGA EA SPORTS": [
+   84.0,
+   64.0
+  ],
+  "LALIGA HYPERMOTION": [
+   73.0,
+   64.0
+  ],
+  "Liga Azerbaijan": [
+   54.5,
+   64.0
+  ],
+  "Liga BBVA MX": [
+   230.0,
+   64.0
+  ],
+  "Liga Bulgaria": [
+   55.0,
+   64.0
+  ],
+  "Liga Colombia": [
+   53.0,
+   64.0
+  ],
+  "Liga Cyprus": [
+   52.5,
+   64.0
+  ],
+  "Liga F": [
+   98.5,
+   64.0
+  ],
+  "Liga Hrvatska": [
+   55.5,
+   64.0
+  ],
+  "Liga Portugal": [
+   51.5,
+   64.0
+  ],
+  "Liga Portugal Feminino": [
+   55.5,
+   64.0
+  ],
+  "Liga Profesional de Fútbol": [
+   43.5,
+   64.0
+  ],
+  "Liga do Brasil": [
+   53.5,
+   64.0
+  ],
+  "Ligue 1 McDonald's": [
+   36.0,
+   64.0
+  ],
+  "Ligue 2 BKT": [
+   44.0,
+   64.0
+  ],
+  "Magyar Liga": [
+   53.0,
+   64.0
+  ],
+  "Major League Soccer": [
+   61.0,
+   64.0
+  ],
+  "National Women's Soccer League": [
+   69.5,
+   64.0
+  ],
+  "Nederland Vrouwen Liga": [
+   55.5,
+   64.0
+  ],
+  "Norge Kvinner Liga": [
+   55.0,
+   64.0
+  ],
+  "PKO Bank Polski Ekstraklasa": [
+   83.5,
+   64.0
+  ],
+  "Premier League": [
+   51.5,
+   64.0
+  ],
+  "ROSHN Saudi League": [
+   45.5,
+   64.0
+  ],
+  "SSE Airtricity Men's Premier Division": [
+   36.5,
+   64.0
+  ],
+  "SUPERLIGA": [
+   115.0,
+   64.0
+  ],
+  "Schweizer Damen Liga": [
+   55.5,
+   64.0
+  ],
+  "Scottish Premiership": [
+   119.0,
+   64.0
+  ],
+  "Scottish Women's League": [
+   55.5,
+   64.0
+  ],
+  "Serie A Enilive": [
+   38.0,
+   64.0
+  ],
+  "Serie BKT": [
+   44.5,
+   64.0
+  ],
+  "Sverige Liga": [
+   55.5,
+   64.0
+  ],
+  "Thailand League": [
+   55.0,
+   64.0
+  ],
+  "Trendyol Süper Lig": [
+   160.0,
+   64.0
+  ],
+  "Ukrayina Liha": [
+   43.5,
+   64.0
+  ],
+  "United Emirates League": [
+   55.0,
+   64.0
+  ],
+  "Ísland Kvennadeild": [
+   55.0,
+   64.0
+  ],
+  "Österreichische Fußball-Bundesliga": [
+   49.0,
+   64.0
+  ],
+  "Česká Liga": [
+   73.5,
+   64.0
+  ]
+ },
+ "clubs": {
+  "1. FC Köln": [
+   58.3,
+   66.0
+  ],
+  "1. FC Magdeburg": [
+   57.2,
+   66.0
+  ],
+  "1. FC Nürnberg": [
+   66.0,
+   66.0
+  ],
+  "1. FSV Mainz 05": [
+   70.6,
+   66.0
+  ],
+  "AC Horsens": [
+   66.0,
+   66.0
+  ],
+  "AC Monza": [
+   47.2,
+   66.0
+  ],
+  "ACF Fiorentina": [
+   66.0,
+   66.0
+  ],
+  "AD Ceuta FC": [
+   44.1,
+   66.0
+  ],
+  "ADO Den Haag": [
+   54.1,
+   66.0
+  ],
+  "AEK Athens": [
+   49.5,
+   66.0
+  ],
+  "AFC Bournemouth": [
+   51.3,
+   66.0
+  ],
+  "AFC Wimbledon": [
+   51.8,
+   66.0
+  ],
+  "AGF": [
+   55.4,
+   66.0
+  ],
+  "AIK": [
+   52.6,
+   66.0
+  ],
+  "AJ Auxerre": [
+   52.3,
+   66.0
+  ],
+  "APOEL FC": [
+   49.5,
+   66.0
+  ],
+  "AS Monaco": [
+   37.9,
+   66.0
+  ],
+  "AS Nancy Lorraine": [
+   56.7,
+   66.0
+  ],
+  "AS Roma": [
+   51.3,
+   66.0
+  ],
+  "AS Saint-Étienne": [
+   53.1,
+   66.0
+  ],
+  "AZ": [
+   133.0,
+   66.0
+  ],
+  "Aalesunds FK": [
+   59.3,
+   66.0
+  ],
+  "Aberdeen": [
+   51.3,
+   66.0
+  ],
+  "Abha": [
+   42.8,
+   66.0
+  ],
+  "Académico": [
+   52.6,
+   66.0
+  ],
+  "Accrington": [
+   66.0,
+   66.0
+  ],
+  "Adelaide United": [
+   56.5,
+   66.0
+  ],
+  "Ajax": [
+   66.0,
+   66.0
+  ],
+  "Al Ahli": [
+   58.5,
+   66.0
+  ],
+  "Al Ain FC": [
+   46.7,
+   66.0
+  ],
+  "Al Ettifaq": [
+   66.0,
+   66.0
+  ],
+  "Al Faisaly": [
+   65.0,
+   66.0
+  ],
+  "Al Fateh": [
+   33.0,
+   66.0
+  ],
+  "Al Fayha": [
+   58.8,
+   66.0
+  ],
+  "Al Hazem": [
+   38.2,
+   66.0
+  ],
+  "Al Hilal": [
+   33.8,
+   66.0
+  ],
+  "Al Ittihad": [
+   57.2,
+   66.0
+  ],
+  "Al Khaleej": [
+   54.7,
+   66.0
+  ],
+  "Al Kholood": [
+   66.0,
+   66.0
+  ],
+  "Al Nassr": [
+   66.0,
+   66.0
+  ],
+  "Al Qadsiah": [
+   29.9,
+   66.0
+  ],
+  "Al Riyadh": [
+   50.5,
+   66.0
+  ],
+  "Al Shabab": [
+   66.0,
+   66.0
+  ],
+  "Al Taawoun": [
+   57.0,
+   66.0
+  ],
+  "Alanyaspor": [
+   66.0,
+   66.0
+  ],
+  "Albacete BP": [
+   45.9,
+   66.0
+  ],
+  "Aldosivi": [
+   63.9,
+   66.0
+  ],
+  "Aleman. Aachen": [
+   55.4,
+   66.0
+  ],
+  "Alianza Atlético": [
+   54.7,
+   66.0
+  ],
+  "Always Ready": [
+   55.2,
+   66.0
+  ],
+  "Amed": [
+   48.0,
+   66.0
+  ],
+  "América de Cali": [
+   59.6,
+   66.0
+  ],
+  "Angel City FC": [
+   42.0,
+   66.0
+  ],
+  "Angers SCO": [
+   55.2,
+   66.0
+  ],
+  "Argentinos Jrs.": [
+   54.7,
+   66.0
+  ],
+  "Arminia Bielefeld": [
+   66.0,
+   66.0
+  ],
+  "Arouca": [
+   53.9,
+   66.0
+  ],
+  "Arsenal": [
+   54.9,
+   66.0
+  ],
+  "Ascoli": [
+   66.0,
+   66.0
+  ],
+  "Aston Villa": [
+   48.7,
+   66.0
+  ],
+  "Athletic Club": [
+   57.8,
+   66.0
+  ],
+  "Atl. Nacional": [
+   46.1,
+   66.0
+  ],
+  "Atlanta United": [
+   66.0,
+   66.0
+  ],
+  "Atlante FC": [
+   50.8,
+   66.0
+  ],
+  "Atlas FC": [
+   58.5,
+   66.0
+  ],
+  "Atlético Tucumán": [
+   58.5,
+   66.0
+  ],
+  "Atlético de Madrid": [
+   52.1,
+   66.0
+  ],
+  "Atlético de SL": [
+   67.5,
+   66.0
+  ],
+  "Auckland FC": [
+   47.4,
+   66.0
+  ],
+  "Audax Italiano": [
+   54.1,
+   66.0
+  ],
+  "Austin FC": [
+   51.0,
+   66.0
+  ],
+  "Avellino": [
+   65.5,
+   66.0
+  ],
+  "BK Häcken": [
+   51.8,
+   66.0
+  ],
+  "BSC Young Boys": [
+   66.0,
+   66.0
+  ],
+  "Badalona Women": [
+   38.9,
+   66.0
+  ],
+  "Bahia": [
+   54.9,
+   66.0
+  ],
+  "Banfield": [
+   44.1,
+   66.0
+  ],
+  "Barcelona SC": [
+   63.7,
+   66.0
+  ],
+  "Barnet": [
+   54.9,
+   66.0
+  ],
+  "Barnsley": [
+   65.5,
+   66.0
+  ],
+  "Barracas Central": [
+   46.1,
+   66.0
+  ],
+  "Bay FC": [
+   66.0,
+   66.0
+  ],
+  "Başakşehir": [
+   50.8,
+   66.0
+  ],
+  "Beijing FC": [
+   57.8,
+   66.0
+  ],
+  "Belgrano": [
+   66.0,
+   66.0
+  ],
+  "Benevento": [
+   74.0,
+   66.0
+  ],
+  "Bengaluru FC": [
+   49.8,
+   66.0
+  ],
+  "Bergamo Calcio": [
+   51.0,
+   66.0
+  ],
+  "Beşiktaş": [
+   41.0,
+   66.0
+  ],
+  "Birmingham City": [
+   42.0,
+   66.0
+  ],
+  "Blackburn Rovers": [
+   63.7,
+   66.0
+  ],
+  "Blackpool": [
+   66.0,
+   66.0
+  ],
+  "Blooming": [
+   35.1,
+   66.0
+  ],
+  "Boca Juniors": [
+   56.5,
+   66.0
+  ],
+  "Bohemians": [
+   63.2,
+   66.0
+  ],
+  "Bologna FC": [
+   43.3,
+   66.0
+  ],
+  "Bolton": [
+   61.1,
+   66.0
+  ],
+  "Bolívar": [
+   59.6,
+   66.0
+  ],
+  "Borussia Dortmund": [
+   66.0,
+   66.0
+  ],
+  "Boston Legacy": [
+   49.2,
+   66.0
+  ],
+  "Boston River": [
+   126.6,
+   66.0
+  ],
+  "Botafogo": [
+   57.8,
+   66.0
+  ],
+  "Bradford City": [
+   44.9,
+   66.0
+  ],
+  "Braunschweig": [
+   66.0,
+   66.0
+  ],
+  "Breidablik": [
+   52.6,
+   66.0
+  ],
+  "Brentford": [
+   66.0,
+   66.0
+  ],
+  "Brighton": [
+   66.0,
+   66.0
+  ],
+  "Brisbane Roar": [
+   49.0,
+   66.0
+  ],
+  "Bristol City": [
+   66.0,
+   66.0
+  ],
+  "Bristol Rovers": [
+   61.9,
+   66.0
+  ],
+  "Bromley FC": [
+   66.0,
+   66.0
+  ],
+  "Brommapojkarna": [
+   51.0,
+   66.0
+  ],
+  "Brøndby IF": [
+   53.6,
+   66.0
+  ],
+  "Bucheon FC 1995": [
+   53.1,
+   66.0
+  ],
+  "Burgos CF": [
+   49.5,
+   66.0
+  ],
+  "Buriram United": [
+   46.4,
+   66.0
+  ],
+  "Burnley": [
+   57.8,
+   66.0
+  ],
+  "Burton Albion": [
+   66.0,
+   66.0
+  ],
+  "C. Adeje Tenerife": [
+   49.0,
+   66.0
+  ],
+  "CA Osasuna": [
+   49.2,
+   66.0
+  ],
+  "CD Castellón": [
+   51.8,
+   66.0
+  ],
+  "CD Eldense": [
+   47.2,
+   66.0
+  ],
+  "CD Leganés": [
+   66.5,
+   66.0
+  ],
+  "CD Tenerife": [
+   49.0,
+   66.0
+  ],
+  "CE Sabadell": [
+   59.8,
+   66.0
+  ],
+  "CF Cruz Azul": [
+   66.0,
+   66.0
+  ],
+  "CF Montréal": [
+   66.0,
+   66.0
+  ],
+  "CFR 1907 Cluj": [
+   51.8,
+   66.0
+  ],
+  "Cagliari Calcio": [
+   54.7,
+   66.0
+  ],
+  "Cambridge Utd": [
+   63.9,
+   66.0
+  ],
+  "Carabobo FC": [
+   48.7,
+   66.0
+  ],
+  "Caracas FC": [
+   44.6,
+   66.0
+  ],
+  "Cardiff City": [
+   63.2,
+   66.0
+  ],
+  "Carrarese Calcio": [
+   61.6,
+   66.0
+  ],
+  "Casa Pia AC": [
+   56.2,
+   66.0
+  ],
+  "Catanzaro": [
+   51.0,
+   66.0
+  ],
+  "Celta": [
+   39.2,
+   66.0
+  ],
+  "Celta Fortuna": [
+   39.2,
+   66.0
+  ],
+  "Celtic": [
+   66.0,
+   66.0
+  ],
+  "Central Coast": [
+   55.2,
+   66.0
+  ],
+  "Central Córdoba": [
+   61.6,
+   66.0
+  ],
+  "Cercle Brugge": [
+   53.9,
+   66.0
+  ],
+  "Cerro Porteño": [
+   63.2,
+   66.0
+  ],
+  "Cesena": [
+   49.5,
+   66.0
+  ],
+  "Charlotte FC": [
+   66.0,
+   66.0
+  ],
+  "Charlton Ath": [
+   66.5,
+   66.0
+  ],
+  "Charlton Athletic": [
+   66.5,
+   66.0
+  ],
+  "Chelsea": [
+   66.0,
+   66.0
+  ],
+  "Cheltenham Town": [
+   45.6,
+   66.0
+  ],
+  "Chengdu FC": [
+   51.6,
+   66.0
+  ],
+  "Chesterfield": [
+   55.9,
+   66.0
+  ],
+  "Chicago Fire FC": [
+   66.0,
+   66.0
+  ],
+  "Chicago Stars FC": [
+   44.3,
+   66.0
+  ],
+  "Chongqing FC": [
+   50.8,
+   66.0
+  ],
+  "Cienciano": [
+   46.1,
+   66.0
+  ],
+  "City Torque": [
+   66.0,
+   66.0
+  ],
+  "Clermont Foot 63": [
+   55.4,
+   66.0
+  ],
+  "Club América": [
+   66.0,
+   66.0
+  ],
+  "Club Brugge": [
+   48.7,
+   66.0
+  ],
+  "Club Guadalajara": [
+   50.8,
+   66.0
+  ],
+  "Club León": [
+   42.3,
+   66.0
+  ],
+  "Club Necaxa": [
+   52.6,
+   66.0
+  ],
+  "Club Pachuca": [
+   51.3,
+   66.0
+  ],
+  "Club Puebla": [
+   56.5,
+   66.0
+  ],
+  "Club Tigres": [
+   44.1,
+   66.0
+  ],
+  "Club Tijuana": [
+   53.1,
+   66.0
+  ],
+  "Colchester": [
+   52.1,
+   66.0
+  ],
+  "Colorado Rapids": [
+   44.9,
+   66.0
+  ],
+  "Columbus Crew": [
+   37.4,
+   66.0
+  ],
+  "Como 1907": [
+   64.2,
+   66.0
+  ],
+  "Coquimbo Unido": [
+   28.6,
+   66.0
+  ],
+  "Corvinul 1921": [
+   66.0,
+   66.0
+  ],
+  "Coventry City": [
+   51.0,
+   66.0
+  ],
+  "Cracovia": [
+   75.8,
+   66.0
+  ],
+  "Crawley Town": [
+   66.0,
+   66.0
+  ],
+  "Cremonese": [
+   68.6,
+   66.0
+  ],
+  "Crewe Alexandra": [
+   53.4,
+   66.0
+  ],
+  "Crystal Palace": [
+   53.4,
+   66.0
+  ],
+  "Cusco FC": [
+   66.0,
+   66.0
+  ],
+  "Cádiz CF": [
+   43.3,
+   66.0
+  ],
+  "Córdoba CF": [
+   37.6,
+   66.0
+  ],
+  "D. Alavés": [
+   66.0,
+   66.0
+  ],
+  "D.C. United": [
+   62.6,
+   66.0
+  ],
+  "Daejeon Hana": [
+   43.6,
+   66.0
+  ],
+  "Dalian Yingbo": [
+   48.7,
+   66.0
+  ],
+  "Defensa": [
+   56.7,
+   66.0
+  ],
+  "Degerfors IF": [
+   55.2,
+   66.0
+  ],
+  "Denver Summit": [
+   50.0,
+   66.0
+  ],
+  "Dep. La Guaira": [
+   35.8,
+   66.0
+  ],
+  "Dep. Riestra": [
+   57.5,
+   66.0
+  ],
+  "Deportes Tolima": [
+   55.4,
+   66.0
+  ],
+  "Derby County": [
+   97.2,
+   66.0
+  ],
+  "Derry City": [
+   56.2,
+   66.0
+  ],
+  "Dinamo Zagreb": [
+   66.0,
+   66.0
+  ],
+  "Diriyah": [
+   49.5,
+   66.0
+  ],
+  "Djurgårdens IF": [
+   54.1,
+   66.0
+  ],
+  "Doncaster": [
+   80.4,
+   66.0
+  ],
+  "Dundalk": [
+   58.3,
+   66.0
+  ],
+  "Dundee FC": [
+   55.9,
+   66.0
+  ],
+  "Dundee United": [
+   66.0,
+   66.0
+  ],
+  "Dynamo Dresden": [
+   77.1,
+   66.0
+  ],
+  "Dynamo Kyiv": [
+   35.8,
+   66.0
+  ],
+  "Düsseldorf": [
+   66.0,
+   66.0
+  ],
+  "ESTAC Troyes": [
+   54.7,
+   66.0
+  ],
+  "Elche CF": [
+   54.1,
+   66.0
+  ],
+  "Empoli": [
+   51.3,
+   66.0
+  ],
+  "En Avant Guingamp": [
+   61.6,
+   66.0
+  ],
+  "Energie Cottbus": [
+   51.6,
+   66.0
+  ],
+  "Entella": [
+   50.5,
+   66.0
+  ],
+  "Erzurum FK": [
+   58.0,
+   66.0
+  ],
+  "Estoril Praia": [
+   49.8,
+   66.0
+  ],
+  "Estrela Amadora": [
+   50.8,
+   66.0
+  ],
+  "Estudiantes": [
+   42.0,
+   66.0
+  ],
+  "Estudiantes RC": [
+   55.9,
+   66.0
+  ],
+  "Everton": [
+   64.5,
+   66.0
+  ],
+  "Excelsior": [
+   66.0,
+   66.0
+  ],
+  "Exeter City": [
+   66.0,
+   66.0
+  ],
+  "Eyüpspor": [
+   60.3,
+   66.0
+  ],
+  "F.C. København": [
+   66.0,
+   66.0
+  ],
+  "FC Alverca": [
+   52.6,
+   66.0
+  ],
+  "FC Andorra": [
+   66.0,
+   66.0
+  ],
+  "FC Annecy": [
+   57.5,
+   66.0
+  ],
+  "FC Anyang": [
+   65.5,
+   66.0
+  ],
+  "FC Argeș": [
+   53.6,
+   66.0
+  ],
+  "FC Augsburg": [
+   50.8,
+   66.0
+  ],
+  "FC Barcelona": [
+   65.5,
+   66.0
+  ],
+  "FC Basel 1893": [
+   47.2,
+   66.0
+  ],
+  "FC Bayern München": [
+   66.0,
+   66.0
+  ],
+  "FC Botoșani": [
+   43.3,
+   66.0
+  ],
+  "FC Cincinnati": [
+   63.7,
+   66.0
+  ],
+  "FC Dallas": [
+   66.5,
+   66.0
+  ],
+  "FC Dinamo 1948": [
+   54.9,
+   66.0
+  ],
+  "FC Famalicão": [
+   66.0,
+   66.0
+  ],
+  "FC Fleury 91": [
+   60.3,
+   66.0
+  ],
+  "FC Goa": [
+   60.8,
+   66.0
+  ],
+  "FC Groningen": [
+   66.0,
+   66.0
+  ],
+  "FC Hansa Rostock": [
+   66.0,
+   66.0
+  ],
+  "FC Ingolstadt 04": [
+   59.3,
+   66.0
+  ],
+  "FC Juárez": [
+   62.1,
+   66.0
+  ],
+  "FC Lorient": [
+   46.1,
+   66.0
+  ],
+  "FC Lugano": [
+   66.0,
+   66.0
+  ],
+  "FC Luzern": [
+   66.0,
+   66.0
+  ],
+  "FC Metz": [
+   45.9,
+   66.0
+  ],
+  "FC Midtjylland": [
+   66.5,
+   66.0
+  ],
+  "FC Nantes": [
+   50.3,
+   66.0
+  ],
+  "FC Nordsjælland": [
+   43.3,
+   66.0
+  ],
+  "FC Petrolul": [
+   57.2,
+   66.0
+  ],
+  "FC Porto": [
+   49.8,
+   66.0
+  ],
+  "FC Rapid 1923": [
+   78.9,
+   66.0
+  ],
+  "FC Rosengård": [
+   60.8,
+   66.0
+  ],
+  "FC Schalke 04": [
+   66.0,
+   66.0
+  ],
+  "FC Seoul": [
+   57.0,
+   66.0
+  ],
+  "FC Sion": [
+   50.8,
+   66.0
+  ],
+  "FC St. Gallen": [
+   66.0,
+   66.0
+  ],
+  "FC St. Pauli": [
+   66.0,
+   66.0
+  ],
+  "FC Thun": [
+   59.3,
+   66.0
+  ],
+  "FC Twente": [
+   52.9,
+   66.0
+  ],
+  "FC Univ. Cluj": [
+   66.0,
+   66.0
+  ],
+  "FC Utrecht": [
+   61.1,
+   66.0
+  ],
+  "FC Voluntari": [
+   54.7,
+   66.0
+  ],
+  "FC Zürich": [
+   52.6,
+   66.0
+  ],
+  "FCSB": [
+   52.3,
+   66.0
+  ],
+  "FCSM": [
+   49.5,
+   66.0
+  ],
+  "FK Austria Wien": [
+   53.1,
+   66.0
+  ],
+  "FK Bodø/Glimt": [
+   66.0,
+   66.0
+  ],
+  "FK Csíkszereda": [
+   66.0,
+   66.0
+  ],
+  "Falkirk": [
+   41.2,
+   66.0
+  ],
+  "Farul Constanța": [
+   59.6,
+   66.0
+  ],
+  "Fenerbahçe": [
+   66.0,
+   66.0
+  ],
+  "Ferencvárosi TC": [
+   51.0,
+   66.0
+  ],
+  "Feyenoord": [
+   66.0,
+   66.0
+  ],
+  "Fleetwood Town": [
+   66.0,
+   66.0
+  ],
+  "Fortuna Köln": [
+   66.5,
+   66.0
+  ],
+  "Fortuna Sittard": [
+   57.5,
+   66.0
+  ],
+  "Frankfurt": [
+   66.0,
+   66.0
+  ],
+  "Fredrikstad FK": [
+   90.2,
+   66.0
+  ],
+  "Frosinone Calcio": [
+   57.8,
+   66.0
+  ],
+  "Fulham": [
+   49.5,
+   66.0
+  ],
+  "Fürth ": [
+   66.0,
+   66.0
+  ],
+  "GAIS": [
+   61.6,
+   66.0
+  ],
+  "GC Zürich": [
+   48.0,
+   66.0
+  ],
+  "GKS Katowice": [
+   66.0,
+   66.0
+  ],
+  "Galatasaray": [
+   51.0,
+   66.0
+  ],
+  "Galway United": [
+   60.3,
+   66.0
+  ],
+  "Gangwon FC": [
+   64.5,
+   66.0
+  ],
+  "Gaziantep": [
+   56.2,
+   66.0
+  ],
+  "Genoa CFC": [
+   49.5,
+   66.0
+  ],
+  "Gençlerbirliği": [
+   66.0,
+   66.0
+  ],
+  "Getafe CF": [
+   63.7,
+   66.0
+  ],
+  "Gil Vicente": [
+   51.3,
+   66.0
+  ],
+  "Gillingham": [
+   50.5,
+   66.0
+  ],
+  "Gimcheon Sangmu": [
+   56.7,
+   66.0
+  ],
+  "Gimnasia La Plata": [
+   43.3,
+   66.0
+  ],
+  "Gimnasia Mendoza": [
+   54.7,
+   66.0
+  ],
+  "Girona FC": [
+   66.0,
+   66.0
+  ],
+  "Glasgow City FC": [
+   48.7,
+   66.0
+  ],
+  "Go Ahead Eagles": [
+   59.8,
+   66.0
+  ],
+  "Gotham FC": [
+   46.4,
+   66.0
+  ],
+  "Granada CF": [
+   29.6,
+   66.0
+  ],
+  "Grazer AK": [
+   66.0,
+   66.0
+  ],
+  "Grenoble Foot 38": [
+   54.7,
+   66.0
+  ],
+  "Grimsby Town": [
+   56.2,
+   66.0
+  ],
+  "Gwangju FC": [
+   49.0,
+   66.0
+  ],
+  "Górnik Zabrze": [
+   41.5,
+   66.0
+  ],
+  "Göztepe": [
+   77.6,
+   66.0
+  ],
+  "HALL OF FUT": [
+   72.2,
+   66.0
+  ],
+  "HJK Helsinki": [
+   55.7,
+   66.0
+  ],
+  "Hajduk Split": [
+   65.5,
+   66.0
+  ],
+  "Halmstads BK": [
+   57.2,
+   66.0
+  ],
+  "HamKam Fotball": [
+   66.0,
+   66.0
+  ],
+  "Hamburger SV": [
+   90.5,
+   66.0
+  ],
+  "Hammarby IF": [
+   64.5,
+   66.0
+  ],
+  "Hannover 96": [
+   74.5,
+   66.0
+  ],
+  "Havre AC": [
+   55.2,
+   66.0
+  ],
+  "Hearts": [
+   69.1,
+   66.0
+  ],
+  "Heidenheim": [
+   53.9,
+   66.0
+  ],
+  "Hellas Verona": [
+   64.5,
+   66.0
+  ],
+  "Henan FC": [
+   71.2,
+   66.0
+  ],
+  "Hertha BSC": [
+   70.6,
+   66.0
+  ],
+  "Hibernian": [
+   59.0,
+   66.0
+  ],
+  "Holstein Kiel": [
+   66.0,
+   66.0
+  ],
+  "Houston Dash": [
+   54.1,
+   66.0
+  ],
+  "Houston Dynamo": [
+   54.1,
+   66.0
+  ],
+  "Huddersfield": [
+   47.7,
+   66.0
+  ],
+  "Hull City": [
+   52.9,
+   66.0
+  ],
+  "Huracán": [
+   42.3,
+   66.0
+  ],
+  "IDV": [
+   45.9,
+   66.0
+  ],
+  "IF Elfsborg": [
+   78.6,
+   66.0
+  ],
+  "IFK Göteborg": [
+   43.3,
+   66.0
+  ],
+  "IK Sirius": [
+   46.9,
+   66.0
+  ],
+  "IK Start": [
+   90.8,
+   66.0
+  ],
+  "Incheon United": [
+   48.7,
+   66.0
+  ],
+  "Ind. Petrolero": [
+   49.5,
+   66.0
+  ],
+  "Ind. Rivadavia": [
+   66.0,
+   66.0
+  ],
+  "Indep. Medellín": [
+   71.2,
+   66.0
+  ],
+  "Indep. Santa Fe": [
+   52.3,
+   66.0
+  ],
+  "Independiente": [
+   63.7,
+   66.0
+  ],
+  "Instituto": [
+   65.5,
+   66.0
+  ],
+  "Inter Miami CF": [
+   66.0,
+   66.0
+  ],
+  "Ipswich": [
+   53.4,
+   66.0
+  ],
+  "Jagiellonia": [
+   41.8,
+   66.0
+  ],
+  "Jahn Regensburg": [
+   57.2,
+   66.0
+  ],
+  "Jeju SK": [
+   49.2,
+   66.0
+  ],
+  "Jeonbuk Hyundai": [
+   66.5,
+   66.0
+  ],
+  "Junior": [
+   58.0,
+   66.0
+  ],
+  "Juventud": [
+   47.4,
+   66.0
+  ],
+  "Juventus FC": [
+   42.3,
+   66.0
+  ],
+  "KAA Gent": [
+   66.0,
+   66.0
+  ],
+  "KC Current": [
+   55.9,
+   66.0
+  ],
+  "KFUM-Kameratene": [
+   66.0,
+   66.0
+  ],
+  "KRC Genk": [
+   53.1,
+   66.0
+  ],
+  "KV Kortrijk": [
+   61.1,
+   66.0
+  ],
+  "KV Mechelen": [
+   48.2,
+   66.0
+  ],
+  "KVC Westerlo": [
+   50.5,
+   66.0
+  ],
+  "Kaiserslautern": [
+   66.0,
+   66.0
+  ],
+  "Kalmar FF": [
+   68.1,
+   66.0
+  ],
+  "Karlsruher SC": [
+   66.0,
+   66.0
+  ],
+  "Kasımpaşa": [
+   76.6,
+   66.0
+  ],
+  "Kerala Blasters": [
+   51.0,
+   66.0
+  ],
+  "Kilmarnock": [
+   55.9,
+   66.0
+  ],
+  "Kocaelispor": [
+   51.6,
+   66.0
+  ],
+  "Konyaspor": [
+   66.0,
+   66.0
+  ],
+  "Korona Kielce": [
+   60.6,
+   66.0
+  ],
+  "Kristiansund BK": [
+   60.6,
+   66.0
+  ],
+  "LA Galaxy": [
+   52.9,
+   66.0
+  ],
+  "LAFC": [
+   49.0,
+   66.0
+  ],
+  "LASK": [
+   52.6,
+   66.0
+  ],
+  "LDU Quito": [
+   62.6,
+   66.0
+  ],
+  "LOSC": [
+   69.4,
+   66.0
+  ],
+  "Lanús": [
+   58.8,
+   66.0
+  ],
+  "Lausanne-Sport": [
+   49.2,
+   66.0
+  ],
+  "Laval MFC": [
+   53.4,
+   66.0
+  ],
+  "Le Mans FC": [
+   66.0,
+   66.0
+  ],
+  "Lech Poznań": [
+   45.4,
+   66.0
+  ],
+  "Leeds United": [
+   53.6,
+   66.0
+  ],
+  "Legia Warszawa": [
+   51.6,
+   66.0
+  ],
+  "Leicester City": [
+   66.0,
+   66.0
+  ],
+  "Les Marseillaises": [
+   50.8,
+   66.0
+  ],
+  "Levante UD": [
+   54.1,
+   66.0
+  ],
+  "Leverkusen": [
+   82.8,
+   66.0
+  ],
+  "Leyton Orient": [
+   68.6,
+   66.0
+  ],
+  "Liaoning FC": [
+   66.0,
+   66.0
+  ],
+  "Libertad": [
+   123.0,
+   66.0
+  ],
+  "Lillestrøm SK": [
+   66.0,
+   66.0
+  ],
+  "Lincoln City": [
+   39.7,
+   66.0
+  ],
+  "Liverpool": [
+   36.9,
+   66.0
+  ],
+  "Logroño United": [
+   66.0,
+   66.0
+  ],
+  "Lombardia FC": [
+   66.0,
+   66.0
+  ],
+  "Lommel SK": [
+   66.0,
+   66.0
+  ],
+  "London City": [
+   66.0,
+   66.0
+  ],
+  "Luton Town": [
+   66.5,
+   66.0
+  ],
+  "Lyngby BK": [
+   66.0,
+   66.0
+  ],
+  "M'gladbach": [
+   41.5,
+   66.0
+  ],
+  "MK Dons": [
+   66.0,
+   66.0
+  ],
+  "MSV Duisburg": [
+   47.2,
+   66.0
+  ],
+  "Macarthur FC": [
+   53.4,
+   66.0
+  ],
+  "Macará": [
+   56.5,
+   66.0
+  ],
+  "Madrid CFF": [
+   42.8,
+   66.0
+  ],
+  "Malmö FF": [
+   43.8,
+   66.0
+  ],
+  "Man Utd": [
+   65.0,
+   66.0
+  ],
+  "Manchester City": [
+   66.0,
+   66.0
+  ],
+  "Manchester Utd": [
+   65.0,
+   66.0
+  ],
+  "Mansfield Town": [
+   53.4,
+   66.0
+  ],
+  "Mantova": [
+   54.7,
+   66.0
+  ],
+  "Marítimo M.": [
+   59.8,
+   66.0
+  ],
+  "Melb. Victory": [
+   55.2,
+   66.0
+  ],
+  "Melbourne City": [
+   66.0,
+   66.0
+  ],
+  "Middlesbrough": [
+   63.2,
+   66.0
+  ],
+  "Milano FC": [
+   55.9,
+   66.0
+  ],
+  "Millonarios": [
+   64.5,
+   66.0
+  ],
+  "Millwall": [
+   66.0,
+   66.0
+  ],
+  "Minnesota United": [
+   42.8,
+   66.0
+  ],
+  "Mjällby AIF": [
+   81.2,
+   66.0
+  ],
+  "Modena": [
+   42.0,
+   66.0
+  ],
+  "Mohun Bagan SG": [
+   66.0,
+   66.0
+  ],
+  "Molde FK": [
+   121.4,
+   66.0
+  ],
+  "Monterrey": [
+   56.5,
+   66.0
+  ],
+  "Montpellier": [
+   66.5,
+   66.0
+  ],
+  "Montpellier FC": [
+   66.5,
+   66.0
+  ],
+  "Moreirense FC": [
+   114.0,
+   66.0
+  ],
+  "Motherwell": [
+   68.1,
+   66.0
+  ],
+  "Motor Lublin": [
+   64.2,
+   66.0
+  ],
+  "Málaga CF": [
+   58.3,
+   66.0
+  ],
+  "N.E.C. Nijmegen": [
+   67.5,
+   66.0
+  ],
+  "NC Courage": [
+   50.5,
+   66.0
+  ],
+  "Nacional": [
+   66.0,
+   66.0
+  ],
+  "Nashville SC": [
+   46.4,
+   66.0
+  ],
+  "Neom SC": [
+   60.3,
+   66.0
+  ],
+  "New England": [
+   66.0,
+   66.0
+  ],
+  "New York City FC": [
+   66.0,
+   66.0
+  ],
+  "Newcastle Jets": [
+   46.9,
+   66.0
+  ],
+  "Newcastle Utd": [
+   66.5,
+   66.0
+  ],
+  "Newell's": [
+   54.1,
+   66.0
+  ],
+  "NorthEast United": [
+   49.8,
+   66.0
+  ],
+  "Northampton": [
+   52.1,
+   66.0
+  ],
+  "Norwich": [
+   58.8,
+   66.0
+  ],
+  "Nott'm Forest": [
+   31.7,
+   66.0
+  ],
+  "Notts County": [
+   49.5,
+   66.0
+  ],
+  "O'Higgins": [
+   38.7,
+   66.0
+  ],
+  "OGC Nice": [
+   53.6,
+   66.0
+  ],
+  "OH Leuven": [
+   66.0,
+   66.0
+  ],
+  "OL": [
+   56.5,
+   66.0
+  ],
+  "OL Lyonnes": [
+   56.5,
+   66.0
+  ],
+  "OM": [
+   50.8,
+   66.0
+  ],
+  "Odense BK": [
+   66.0,
+   66.0
+  ],
+  "Odisha FC": [
+   53.6,
+   66.0
+  ],
+  "Oldham Athletic": [
+   32.0,
+   66.0
+  ],
+  "Olimpia": [
+   66.0,
+   66.0
+  ],
+  "Olympiacos FC": [
+   50.8,
+   66.0
+  ],
+  "Omonia FC": [
+   54.7,
+   66.0
+  ],
+  "Orlando City": [
+   57.8,
+   66.0
+  ],
+  "Orlando Pride": [
+   57.8,
+   66.0
+  ],
+  "Oxford United": [
+   58.5,
+   66.0
+  ],
+  "PAOK FC": [
+   48.0,
+   66.0
+  ],
+  "PEC Zwolle": [
+   53.6,
+   66.0
+  ],
+  "PFC Ludogorets": [
+   42.8,
+   66.0
+  ],
+  "PSG": [
+   66.0,
+   66.0
+  ],
+  "PSV": [
+   80.2,
+   66.0
+  ],
+  "Padova": [
+   47.4,
+   66.0
+  ],
+  "Palermo": [
+   74.2,
+   66.0
+  ],
+  "Palestino": [
+   50.8,
+   66.0
+  ],
+  "Panathinaikos": [
+   66.0,
+   66.0
+  ],
+  "Paris FC": [
+   56.5,
+   66.0
+  ],
+  "Parma Calcio": [
+   54.1,
+   66.0
+  ],
+  "Pau FC": [
+   66.0,
+   66.0
+  ],
+  "Perth Glory": [
+   49.5,
+   66.0
+  ],
+  "Peterborough": [
+   66.0,
+   66.0
+  ],
+  "Peñarol": [
+   50.5,
+   66.0
+  ],
+  "Philadelphia": [
+   66.0,
+   66.0
+  ],
+  "Piast Gliwice": [
+   61.4,
+   66.0
+  ],
+  "Pisa": [
+   51.8,
+   66.0
+  ],
+  "Platense": [
+   42.3,
+   66.0
+  ],
+  "Plymouth Argyle": [
+   67.5,
+   66.0
+  ],
+  "Pogoń Szczecin": [
+   41.2,
+   66.0
+  ],
+  "Pohang Steelers": [
+   62.9,
+   66.0
+  ],
+  "Port Vale": [
+   47.4,
+   66.0
+  ],
+  "Portland Thorns": [
+   64.2,
+   66.0
+  ],
+  "Portland Timbers": [
+   64.2,
+   66.0
+  ],
+  "Portsmouth": [
+   66.0,
+   66.0
+  ],
+  "Preston": [
+   73.0,
+   66.0
+  ],
+  "Preußen Münster": [
+   64.2,
+   66.0
+  ],
+  "Puerto Cabello": [
+   58.8,
+   66.0
+  ],
+  "Pumas": [
+   70.6,
+   66.0
+  ],
+  "QPR": [
+   66.0,
+   66.0
+  ],
+  "Qarabağ FK": [
+   52.1,
+   66.0
+  ],
+  "Qingdao Hainiu": [
+   60.3,
+   66.0
+  ],
+  "Qingdao W. Coast": [
+   55.9,
+   66.0
+  ],
+  "Querétaro FC": [
+   51.3,
+   66.0
+  ],
+  "R. Oviedo": [
+   29.6,
+   66.0
+  ],
+  "R. Racing Club": [
+   47.7,
+   66.0
+  ],
+  "R. Sporting": [
+   40.5,
+   66.0
+  ],
+  "R. Union St.-G.": [
+   56.5,
+   66.0
+  ],
+  "R. Valladolid CF": [
+   58.8,
+   66.0
+  ],
+  "RAAL La Louvière": [
+   49.0,
+   66.0
+  ],
+  "RB Leipzig": [
+   102.1,
+   66.0
+  ],
+  "RB Salzburg": [
+   64.2,
+   66.0
+  ],
+  "RC Deportivo": [
+   55.4,
+   66.0
+  ],
+  "RC Lens": [
+   46.4,
+   66.0
+  ],
+  "RCD Espanyol": [
+   47.4,
+   66.0
+  ],
+  "RCD Mallorca": [
+   50.5,
+   66.0
+  ],
+  "RSC Anderlecht": [
+   53.4,
+   66.0
+  ],
+  "Rac. Louisville": [
+   66.0,
+   66.0
+  ],
+  "Racing Club": [
+   54.9,
+   66.0
+  ],
+  "Radomiak Radom": [
+   66.0,
+   66.0
+  ],
+  "Raków": [
+   55.4,
+   66.0
+  ],
+  "Randers FC": [
+   66.0,
+   66.0
+  ],
+  "Rangers": [
+   66.0,
+   66.0
+  ],
+  "Rayo Vallecano": [
+   74.5,
+   66.0
+  ],
+  "Reading": [
+   66.0,
+   66.0
+  ],
+  "Real Betis": [
+   77.1,
+   66.0
+  ],
+  "Real Madrid": [
+   48.0,
+   66.0
+  ],
+  "Real Salt Lake": [
+   49.2,
+   66.0
+  ],
+  "Real Sociedad": [
+   59.8,
+   66.0
+  ],
+  "Real Sociedad B": [
+   59.8,
+   66.0
+  ],
+  "Recoleta": [
+   50.8,
+   66.0
+  ],
+  "Red Bulls": [
+   80.4,
+   66.0
+  ],
+  "Red Star FC": [
+   66.0,
+   66.0
+  ],
+  "Rio Ave FC": [
+   55.2,
+   66.0
+  ],
+  "River Plate": [
+   53.6,
+   66.0
+  ],
+  "Rizespor": [
+   65.0,
+   66.0
+  ],
+  "Rochdale": [
+   66.0,
+   66.0
+  ],
+  "Rodez AF": [
+   53.4,
+   66.0
+  ],
+  "Rosario Central ": [
+   58.3,
+   66.0
+  ],
+  "Rosenborg BK": [
+   187.2,
+   66.0
+  ],
+  "Rot-Weiss Essen": [
+   66.0,
+   66.0
+  ],
+  "Rotherham Utd": [
+   65.5,
+   66.0
+  ],
+  "Royal Antwerp FC": [
+   42.8,
+   66.0
+  ],
+  "S. Großaspach": [
+   51.3,
+   66.0
+  ],
+  "SC Austria": [
+   43.6,
+   66.0
+  ],
+  "SC Braga": [
+   56.2,
+   66.0
+  ],
+  "SC Cambuur": [
+   49.8,
+   66.0
+  ],
+  "SC Freiburg": [
+   46.9,
+   66.0
+  ],
+  "SC Oțelul Galați": [
+   66.0,
+   66.0
+  ],
+  "SC Paderborn 07": [
+   95.1,
+   66.0
+  ],
+  "SC Verl": [
+   58.3,
+   66.0
+  ],
+  "SCR Altach": [
+   66.0,
+   66.0
+  ],
+  "SD Eibar": [
+   42.8,
+   66.0
+  ],
+  "SJ Earthquakes": [
+   53.4,
+   66.0
+  ],
+  "SK Beveren": [
+   51.8,
+   66.0
+  ],
+  "SK Brann": [
+   237.2,
+   66.0
+  ],
+  "SK Rapid": [
+   52.9,
+   66.0
+  ],
+  "SK Sturm Graz": [
+   66.0,
+   66.0
+  ],
+  "SL Benfica": [
+   53.4,
+   66.0
+  ],
+  "SS Arezzo": [
+   66.0,
+   66.0
+  ],
+  "SS Juve Stabia": [
+   50.5,
+   66.0
+  ],
+  "SS Lazio": [
+   47.2,
+   66.0
+  ],
+  "SSC Napoli": [
+   66.0,
+   66.0
+  ],
+  "SV Darmstadt 98": [
+   66.0,
+   66.0
+  ],
+  "SV Elversberg": [
+   66.0,
+   66.0
+  ],
+  "SV Meppen": [
+   60.3,
+   66.0
+  ],
+  "SV Oberbank Ried": [
+   42.0,
+   66.0
+  ],
+  "SV Waldhof": [
+   45.4,
+   66.0
+  ],
+  "SV Werder Bremen": [
+   43.8,
+   66.0
+  ],
+  "SZ Peng City": [
+   66.0,
+   66.0
+  ],
+  "Saarbrücken": [
+   68.6,
+   66.0
+  ],
+  "Salford City": [
+   42.8,
+   66.0
+  ],
+  "Sampdoria": [
+   51.8,
+   66.0
+  ],
+  "Samsunspor": [
+   53.6,
+   66.0
+  ],
+  "San Diego FC": [
+   50.0,
+   66.0
+  ],
+  "San Diego Wave": [
+   54.1,
+   66.0
+  ],
+  "San Lorenzo": [
+   58.5,
+   66.0
+  ],
+  "Sandefjord": [
+   60.8,
+   66.0
+  ],
+  "Santa Clara": [
+   50.3,
+   66.0
+  ],
+  "Santos Laguna": [
+   50.8,
+   66.0
+  ],
+  "Sarmiento": [
+   50.3,
+   66.0
+  ],
+  "Sarpsborg 08": [
+   50.5,
+   66.0
+  ],
+  "Sassuolo": [
+   60.3,
+   66.0
+  ],
+  "Seattle Reign": [
+   55.2,
+   66.0
+  ],
+  "Sepsi OSK": [
+   47.4,
+   66.0
+  ],
+  "Servette FC": [
+   46.4,
+   66.0
+  ],
+  "Sevilla FC": [
+   54.7,
+   66.0
+  ],
+  "Shakhtar Donetsk": [
+   42.0,
+   66.0
+  ],
+  "Shamrock Rovers": [
+   74.8,
+   66.0
+  ],
+  "Shandong Taishan": [
+   49.8,
+   66.0
+  ],
+  "Shanghai Port FC": [
+   59.8,
+   66.0
+  ],
+  "Shanghai Shenhua": [
+   65.5,
+   66.0
+  ],
+  "Sheffield Utd": [
+   66.0,
+   66.0
+  ],
+  "Sheffield Wed": [
+   46.7,
+   66.0
+  ],
+  "Silkeborg IF": [
+   66.0,
+   66.0
+  ],
+  "Sint-Truiden": [
+   46.9,
+   66.0
+  ],
+  "Slavia Praha": [
+   59.8,
+   66.0
+  ],
+  "Sounders FC": [
+   55.2,
+   66.0
+  ],
+  "Southampton": [
+   57.2,
+   66.0
+  ],
+  "Sp. Charleroi": [
+   49.8,
+   66.0
+  ],
+  "Sparta Praha": [
+   50.8,
+   66.0
+  ],
+  "Sparta Rotterdam": [
+   66.0,
+   66.0
+  ],
+  "Sporting CP": [
+   49.5,
+   66.0
+  ],
+  "Sporting Cristal": [
+   39.2,
+   66.0
+  ],
+  "Sporting KC": [
+   59.3,
+   66.0
+  ],
+  "Spurs": [
+   27.1,
+   66.0
+  ],
+  "St. Johnstone": [
+   63.2,
+   66.0
+  ],
+  "St. Louis CITY SC": [
+   50.8,
+   66.0
+  ],
+  "St. Mirren": [
+   66.0,
+   66.0
+  ],
+  "St. Pats": [
+   66.0,
+   66.0
+  ],
+  "Stade Brestois 29": [
+   55.2,
+   66.0
+  ],
+  "Stade Rennais FC": [
+   53.9,
+   66.0
+  ],
+  "Stade de Reims": [
+   39.4,
+   66.0
+  ],
+  "Standard Liège": [
+   39.7,
+   66.0
+  ],
+  "Stevenage": [
+   66.0,
+   66.0
+  ],
+  "Stockport": [
+   66.0,
+   66.0
+  ],
+  "Stoke City": [
+   56.2,
+   66.0
+  ],
+  "Strasbourg": [
+   66.0,
+   66.0
+  ],
+  "Sunderland": [
+   79.1,
+   66.0
+  ],
+  "Swansea City": [
+   69.6,
+   66.0
+  ],
+  "Swindon Town": [
+   61.4,
+   66.0
+  ],
+  "Sydney FC": [
+   52.3,
+   66.0
+  ],
+  "Sønderjyske": [
+   66.0,
+   66.0
+  ],
+  "Südtirol": [
+   66.0,
+   66.0
+  ],
+  "TSG Hoffenheim": [
+   55.9,
+   66.0
+  ],
+  "TSV Hartberg": [
+   59.8,
+   66.0
+  ],
+  "TSV Havelse": [
+   53.9,
+   66.0
+  ],
+  "Talleres": [
+   54.9,
+   66.0
+  ],
+  "Telstar": [
+   53.9,
+   66.0
+  ],
+  "Tianjin JMT FC": [
+   57.0,
+   66.0
+  ],
+  "Tigre": [
+   42.0,
+   66.0
+  ],
+  "Toluca FC": [
+   66.0,
+   66.0
+  ],
+  "Torino FC": [
+   53.6,
+   66.0
+  ],
+  "Toronto FC": [
+   70.6,
+   66.0
+  ],
+  "Toulouse FC": [
+   66.0,
+   66.0
+  ],
+  "Trabzonspor": [
+   41.5,
+   66.0
+  ],
+  "Tromsø IL": [
+   59.3,
+   66.0
+  ],
+  "UCV FC": [
+   45.1,
+   66.0
+  ],
+  "UD Almería": [
+   50.8,
+   66.0
+  ],
+  "UD Las Palmas": [
+   38.9,
+   66.0
+  ],
+  "US Boulogne CO": [
+   54.4,
+   66.0
+  ],
+  "US Lecce": [
+   54.9,
+   66.0
+  ],
+  "US Saint-Malo": [
+   49.8,
+   66.0
+  ],
+  "USL Dunkerque": [
+   52.3,
+   66.0
+  ],
+  "UTA Arad": [
+   65.0,
+   66.0
+  ],
+  "Udinese Calcio": [
+   67.5,
+   66.0
+  ],
+  "Ulsan HD FC": [
+   51.3,
+   66.0
+  ],
+  "Uni. Católica": [
+   20.1,
+   66.0
+  ],
+  "Union Berlin": [
+   176.3,
+   66.0
+  ],
+  "Univ. Craiova": [
+   47.4,
+   66.0
+  ],
+  "Universitario": [
+   66.0,
+   66.0
+  ],
+  "Unión": [
+   57.8,
+   66.0
+  ],
+  "Utah Royals FC": [
+   49.2,
+   66.0
+  ],
+  "Valencia CF": [
+   50.8,
+   66.0
+  ],
+  "Venezia FC": [
+   85.6,
+   66.0
+  ],
+  "VfB Stuttgart": [
+   59.3,
+   66.0
+  ],
+  "VfL Bochum 1848": [
+   62.6,
+   66.0
+  ],
+  "VfL Osnabrück": [
+   66.0,
+   66.0
+  ],
+  "VfL Wolfsburg": [
+   66.0,
+   66.0
+  ],
+  "Viborg FF": [
+   66.0,
+   66.0
+  ],
+  "Vicenza": [
+   59.8,
+   66.0
+  ],
+  "Viking FK": [
+   110.1,
+   66.0
+  ],
+  "Viktoria Köln": [
+   66.0,
+   66.0
+  ],
+  "Viktoria Plzeň": [
+   47.4,
+   66.0
+  ],
+  "Villarreal CF": [
+   53.6,
+   66.0
+  ],
+  "Vitória SC": [
+   45.9,
+   66.0
+  ],
+  "Västerås SK": [
+   63.7,
+   66.0
+  ],
+  "Vålerenga Fotball": [
+   114.7,
+   66.0
+  ],
+  "Vélez Sarsfield": [
+   53.1,
+   66.0
+  ],
+  "WS Wanderers": [
+   51.0,
+   66.0
+  ],
+  "WSG Tirol": [
+   81.2,
+   66.0
+  ],
+  "Walsall": [
+   66.0,
+   66.0
+  ],
+  "Washington Spirit": [
+   67.0,
+   66.0
+  ],
+  "Watford": [
+   59.0,
+   66.0
+  ],
+  "Wehen Wiesbaden": [
+   68.3,
+   66.0
+  ],
+  "Well. Phoenix": [
+   66.0,
+   66.0
+  ],
+  "West Brom": [
+   54.9,
+   66.0
+  ],
+  "West Ham": [
+   59.3,
+   66.0
+  ],
+  "Whitecaps FC": [
+   51.3,
+   66.0
+  ],
+  "Widzew Łódź": [
+   60.1,
+   66.0
+  ],
+  "Wieczysta Kraków": [
+   57.0,
+   66.0
+  ],
+  "Wigan Athletic": [
+   66.0,
+   66.0
+  ],
+  "Willem II": [
+   39.4,
+   66.0
+  ],
+  "Wisła Kraków": [
+   46.4,
+   66.0
+  ],
+  "Wisła Płock": [
+   53.4,
+   66.0
+  ],
+  "Wolfsberger AC": [
+   59.8,
+   66.0
+  ],
+  "Wolves": [
+   75.8,
+   66.0
+  ],
+  "Wrexham": [
+   49.0,
+   66.0
+  ],
+  "Wuhan Three Towns": [
+   47.4,
+   66.0
+  ],
+  "Wycombe": [
+   66.5,
+   66.0
+  ],
+  "Würzburg": [
+   68.1,
+   66.0
+  ],
+  "York City": [
+   43.6,
+   66.0
+  ],
+  "Yunnan Yukun": [
+   49.5,
+   66.0
+  ],
+  "Zagłębie Lubin": [
+   57.5,
+   66.0
+  ],
+  "Zhejiang Pro": [
+   66.0,
+   66.0
+  ],
+  "Zulte Waregem": [
+   63.4,
+   66.0
+  ],
+  "sc Heerenveen": [
+   62.1,
+   66.0
+  ],
+  "Çorum FK": [
+   66.0,
+   66.0
+  ],
+  "Örgryte IS": [
+   60.3,
+   66.0
+  ],
+  "Śląsk Wrocław": [
+   72.2,
+   66.0
+  ]
+ }
+}
